@@ -3,17 +3,1148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baristas - Cafetería Premium</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="pages.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>El Aroma - Cafetería Artesanal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2C1810;
+            --secondary: #8B5A2B;
+            --accent: #D4A574;
+            --cream: #F5EBE0;
+            --light: #FDFbf7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover { background: var(--primary); }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { font-size: 24px; color: var(--secondary); }
+
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .cart-icon .count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-btn { display: none; font-size: 24px; cursor: pointer; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light) 100%);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--secondary);
+            color: #fff;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span { color: var(--secondary); font-style: italic; }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons { display: flex; gap: 15px; }
+
+        .hero-image { text-align: center; }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+            box-shadow: 0 30px 60px rgba(44,24,16,0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* SECTIONS */
+        section { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title p { color: var(--secondary); font-size: 14px; }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 15px auto 0;
+        }
+
+        /* ABOUT */
+        .about { background: var(--light); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images { position: relative; }
+
+        .about-images img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-images img:last-child {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 55%;
+            border: 5px solid var(--light);
+        }
+
+        .about-content .tag {
+            display: inline-block;
+            padding: 5px 14px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-feature i {
+            width: 40px;
+            height: 40px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 16px;
+        }
+
+        .about-feature span { font-size: 13px; font-weight: 600; color: var(--primary); }
+
+        /* MENU */
+        .menu { background: var(--cream); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+
+        .menu-card-img { height: 180px; overflow: hidden; position: relative; }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+
+        .menu-card-img .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .menu-card-content { padding: 20px; }
+
+        .menu-card-content h3 { font-size: 18px; color: var(--primary); margin-bottom: 6px; }
+
+        .menu-card-content p { font-size: 12px; color: #888; margin-bottom: 12px; }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-footer .price { font-size: 20px; font-weight: 700; color: var(--secondary); }
+
+        .menu-card-footer .add-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            color: var(--secondary);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-card-footer .add-btn:hover { background: var(--secondary); color: #fff; }
+
+        /* GALLERY */
+        .gallery { background: var(--light); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            height: 220px;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 100%; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        /* TESTIMONIALS */
+        .testimonials { background: var(--primary); color: #fff; }
+
+        .testimonials .section-title p { color: var(--accent); }
+
+        .testimonials .line { background: var(--accent); }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .testimonial-card .quote { font-size: 30px; color: var(--accent); margin-bottom: 10px; }
+
+        .testimonial-card p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+
+        .testimonial-card .client { display: flex; align-items: center; gap: 12px; }
+
+        .testimonial-card .client img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .testimonial-card .client-info h4 { font-size: 14px; font-family: 'Poppins', sans-serif; }
+
+        .testimonial-card .client-info span { font-size: 12px; color: var(--accent); }
+
+        /* CONTACT */
+        .contact { background: var(--light); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-item .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
+
+        .contact-item p { font-size: 13px; color: #666; }
+
+        .contact-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .contact-form h3 { font-size: 22px; color: var(--primary); margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus { outline: none; border-color: var(--secondary); }
+
+        .form-group textarea { resize: none; height: 120px; }
+
+        /* FOOTER */
+        footer { background: #1a1a1a; color: #fff; padding: 60px 0 30px; }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo { margin-bottom: 15px; }
+
+        .footer-brand .logo span { color: #fff; }
+
+        .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; }
+
+        .social-links { display: flex; gap: 10px; }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover { background: var(--secondary); }
+
+        .footer-links h4 { font-size: 15px; margin-bottom: 18px; }
+
+        .footer-links ul { list-style: none; }
+
+        .footer-links ul li { margin-bottom: 10px; }
+
+        .footer-links ul li a { font-size: 13px; color: rgba(255,255,255,0.6); transition: color 0.3s; }
+
+        .footer-links ul li a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* CART */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: flex-end;
+            z-index: 2000;
+        }
+
+        .cart-modal.active { display: flex; }
+
+        .cart-content {
+            width: 400px;
+            height: 100%;
+            background: #fff;
+            padding: 25px;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h3 { font-size: 20px; color: var(--primary); }
+
+        .cart-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .cart-items { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--cream);
+            border-radius: 12px;
+            align-items: center;
+        }
+
+        .cart-item img { width: 65px; height: 65px; border-radius: 8px; object-fit: cover; }
+
+        .cart-item-info { flex: 1; }
+
+        .cart-item-info h4 { font-size: 14px; color: var(--primary); }
+
+        .cart-item-info p { font-size: 13px; color: var(--secondary); }
+
+        .cart-item-actions { display: flex; align-items: center; gap: 8px; }
+
+        .cart-item-actions button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-item .remove-item { color: #e74c3c; cursor: pointer; font-size: 18px; margin-left: 8px; }
+
+        .cart-footer { border-top: 1px solid #eee; padding-top: 20px; }
+
+        .cart-footer .total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cart-footer .total h4 { font-size: 16px; color: var(--primary); }
+
+        .cart-footer .total span { font-size: 22px; font-weight: 700; color: var(--secondary); }
+
+        .cart-footer .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cart-empty { text-align: center; padding: 40px 0; }
+
+        .cart-empty i { font-size: 50px; color: #ddd; margin-bottom: 15px; }
+
+        .cart-empty p { font-size: 14px; color: #888; }
+
+        /* NOTIFICATION */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            z-index: 3000;
+            animation: slideInNotif 0.3s ease;
+        }
+
+        @keyframes slideInNotif {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            z-index: 1500;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .mobile-menu.active { display: flex; }
+
+        .mobile-menu a { font-size: 22px; color: var(--primary); font-family: 'Playfair Display', serif; }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-images img:last-child { display: none; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 2; height: 250px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 28px; }
+            .section-title h2 { font-size: 28px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .about-features { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; }
+            .cart-content { width: 100%; }
+        }
+    </style>
 </head>
 <body>
-    <div id="app">
-        <header id="header"></header>
-        <main id="main-content"></main>
-        <footer id="footer"></footer>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-mug-hot"></i>
+                    <span>El Aroma</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="cart-icon" onclick="openCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="count" id="cart-count">0</span>
+                    </div>
+                    <div class="menu-btn" onclick="openMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="tag">Bienvenidos a El Aroma</span>
+                    <h1>El mejor café <span>para tus mejores</span> momentos</h1>
+                    <p>Descubre nuestra selección de cafés artesanales, tostados con pasión y servidos con amor. Cada taza cuenta una historia única.</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn"><i class="fas fa-coffee"></i> Ver Menú</a>
+                        <a href="#nosotros" class="btn" style="background: transparent; border: 2px solid var(--secondary); color: var(--secondary);">Conócenos</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="img/banner.jpg" alt="Café premium">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="img/blog-1.jpg" alt="Café">
+                    <img src="img/blog-2.jpg" alt="Café">
+                </div>
+                <div class="about-content">
+                    <span class="tag">Nuestra Historia</span>
+                    <h2>Café de especialidad desde 2009</h2>
+                    <p>Seleccionamos los mejores granos de fincas sostenibles de Colombia, Etiopía y Brasil para crear mezclas únicas que despiertan tus sentidos.</p>
+                    <p>Nuestro equipo de baristas certificados trabaja con pasión para ofrecerte experiencias cafés inolvidables.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fas fa-leaf"></i><span>Café Orgánico</span></div>
+                        <div class="about-feature"><i class="fas fa-globe"></i><span>Finca Sostenible</span></div>
+                        <div class="about-feature"><i class="fas fa-award"></i><span>Calidad Premium</span></div>
+                        <div class="about-feature"><i class="fas fa-heart"></i><span>Hecho con Amor</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <p>Explora nuestro</p>
+                <h2>Menú Especial</h2>
+                <div class="line"></div>
+            </div>
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-title">
+                <p>Mira nuestro</p>
+                <h2>Espacio</h2>
+                <div class="line"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/gallery1.jpg" alt="Cafetería">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery2.jpg" alt="Café">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery3.jpg" alt="Barista">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery4.jpg" alt="Café">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery5.jpg" alt="Cappuccino">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <p>Lo que dicen nuestros</p>
+                <h2>Clientes</h2>
+                <div class="line"></div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="quote"><i class="fas fa-quote-left"></i></div>
+                    <p>El mejor café de la ciudad. El ambiente es increíble y el personal siempre te hace sentir como en casa.</p>
+                    <div class="client">
+                        <img src="img/blog-1.jpg" alt="María">
+                        <div class="client-info"><h4>María García</h4><span>Arquitecta</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote"><i class="fas fa-quote-left"></i></div>
+                    <p>Los pasteles caseros son espectaculares. Combinan perfectamente con su espresso. Definitivamente recomiendo.</p>
+                    <div class="client">
+                        <img src="img/blog-2.jpg" alt="Carlos">
+                        <div class="client-info"><h4>Carlos Mendoza</h4><span>Emprendedor</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote"><i class="fas fa-quote-left"></i></div>
+                    <p>Desde que descubrí El Aroma, no voy a ninguna otra cafetería. Su flat white es simplemente perfecto.</p>
+                    <div class="client">
+                        <img src="img/blog-3.jpg" alt="Ana">
+                        <div class="client-info"><h4>Ana Martínez</h4><span>Diseñadora</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <p>Estamos aquí para</p>
+                <h2>Contactarte</h2>
+                <div class="line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><h4>Ubicación</h4><p>Av. Libertador 4567, Caracas<br>Venezuela</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <div><h4>Horario</h4><p>Lun - Vie: 7AM - 10PM<br>Sáb - Dom: 8AM - 11PM</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div><h4>Teléfono</h4><p>+58 212 555 1234<br>+58 412 555 5678</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div><h4>Email</h4><p>hola@elaromacafe.com</p></div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Tu correo" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Tu mensaje..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-mug-hot"></i>
+                        <span>El Aroma</span>
+                    </a>
+                    <p>Tu cafetería artesanal favorita. Servimos café de especialidad desde 2009.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Horarios</h4>
+                    <ul>
+                        <li>Lunes - Viernes</li>
+                        <li>7:00 AM - 10:00 PM</li>
+                        <li>Sábado - Domingo</li>
+                        <li>8:00 AM - 11:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>+58 212 555 1234</li>
+                        <li>hola@elaromacafe.com</li>
+                        <li>Av. Libertador 4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 El Aroma. Todos los derechos reservados.</p>
+                <p>Hecho con <i class="fas fa-heart" style="color: #e74c3c;"></i> en Caracas</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+                <button class="cart-close" onclick="closeCart()">×</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-footer" id="cart-footer"></div>
+        </div>
     </div>
-    <script src="script.js"></script>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <span class="mobile-close" onclick="closeMobileMenu()">×</span>
+        <a href="#inicio" onclick="closeMobileMenu()">Inicio</a>
+        <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+        <a href="#menu" onclick="closeMobileMenu()">Menú</a>
+        <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
+        <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: 'Espresso Clásico', description: 'Café puro italiano con aroma intenso', price: 3.50, image: 'img/expreso-category.jpg', badge: 'Popular' },
+            { id: 2, name: 'Cappuccino', description: 'Espresso con leche vaporizada y espuma', price: 4.50, image: 'img/capuchino-category.jpg', badge: '' },
+            { id: 3, name: 'Latte Macchiato', description: 'Leche tibia con espresso y arte latte', price: 4.80, image: 'img/moca-category.jpg', badge: 'Nuevo' },
+            { id: 4, name: 'Mocha Premium', description: 'Chocolate belga con espresso y crema', price: 5.20, image: 'img/cafe-viena.jpg', badge: '' },
+            { id: 5, name: 'Flat White', description: 'Doble espresso con leche microespumada', price: 4.60, image: 'img/cafe-australiano.jpg', badge: 'Popular' },
+            { id: 6, name: 'Café Irish', description: 'Espresso con whisky irlandés y crema', price: 6.50, image: 'img/cafe-irish.jpg', badge: 'Especial' },
+            { id: 7, name: 'Cold Brew', description: 'Café frío preparado por 24 horas', price: 4.90, image: 'img/cafe-helado.jpg', badge: '' },
+            { id: 8, name: 'Affogato', description: 'Espresso sobre helado de vainilla', price: 5.80, image: 'img/cafe-liqueurs.jpg', badge: 'Nuevo' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = menuItems.map(item => `
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="${item.image}" alt="${item.name}">
+                        ${item.badge ? `<span class="badge">${item.badge}</span>` : ''}
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="addToCart(${item.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            saveCart();
+            updateCartCount();
+            showNotification(`${item.name} agregado al carrito`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(c => c.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    saveCart();
+                    renderCart();
+                }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cafeCart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById('cart-modal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.remove('active');
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartFooter = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Tu carrito está vacío</p></div>';
+                cartFooter.innerHTML = '';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <span class="remove-item" onclick="removeFromCart(${item.id})">×</span>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartFooter.innerHTML = `
+                    <div class="total">
+                        <h4>Total:</h4>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">
+                        <i class="fas fa-credit-card"></i> Finalizar Pedido
+                    </button>
+                `;
+            }
+        }
+
+        function checkout() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Total a pagar: $${total.toFixed(2)}\n\n¡Gracias por tu pedido! Te contactaremos pronto.`);
+            cart = [];
+            saveCart();
+            updateCartCount();
+            closeCart();
+            showNotification('¡Pedido realizado con éxito!');
+        }
+
+        function showNotification(message) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function openMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.remove('active');
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('¡Mensaje enviado! Te responderemos pronto.');
+            e.target.reset();
+        });
+
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cart-modal') closeCart();
+        });
+
+        renderMenu();
+        updateCartCount();
+    </script>
 </body>
 </html>
