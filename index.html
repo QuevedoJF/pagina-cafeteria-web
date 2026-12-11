@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Aroma - Cafetería Artesanal</title>
+    <meta name="claude:search" content="Sitio de la cafetería El Aroma con menú, galería, testimonios y contacto. El visitante crea una cuenta con su correo, inicia sesión, agrega cafés al carrito, elige recoger o envío a domicilio y consulta sus pedidos. Diseño cálido en tonos café y crema con tipografía Playfair Display.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -47,6 +48,7 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s;
+            font-family: inherit;
         }
 
         .btn:hover { background: var(--primary); }
@@ -104,6 +106,13 @@
             font-size: 20px;
             cursor: pointer;
             color: var(--primary);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .cart-icon .count {
@@ -120,6 +129,27 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* NUEVO: botón de cuenta */
+        .user-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--cream);
+            color: var(--primary);
+            border: none;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-btn i { color: var(--secondary); }
+
+        .user-btn:hover { background: var(--accent); }
 
         .menu-btn { display: none; font-size: 24px; cursor: pointer; }
 
@@ -297,7 +327,7 @@
 
         .menu-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
 
-        .menu-card-img { height: 180px; overflow: hidden; position: relative; }
+        .menu-card-img { height: 180px; overflow: hidden; position: relative; background: var(--accent); }
 
         .menu-card-img img {
             width: 100%;
@@ -379,6 +409,8 @@
         .testimonials { background: var(--primary); color: #fff; }
 
         .testimonials .section-title p { color: var(--accent); }
+
+        .testimonials .section-title h2 { color: #fff; }
 
         .testimonials .line { background: var(--accent); }
 
@@ -510,7 +542,7 @@
 
         .footer-links ul { list-style: none; }
 
-        .footer-links ul li { margin-bottom: 10px; }
+        .footer-links ul li { margin-bottom: 10px; font-size: 13px; color: rgba(255,255,255,0.6); }
 
         .footer-links ul li a { font-size: 13px; color: rgba(255,255,255,0.6); transition: color 0.3s; }
 
@@ -604,7 +636,7 @@
             font-size: 12px;
         }
 
-        .cart-item .remove-item { color: #e74c3c; cursor: pointer; font-size: 18px; margin-left: 8px; }
+        .cart-item .remove-item { color: #e74c3c; cursor: pointer; font-size: 18px; margin-left: 8px; background: none; border: none; }
 
         .cart-footer { border-top: 1px solid #eee; padding-top: 20px; }
 
@@ -619,6 +651,8 @@
 
         .cart-footer .total span { font-size: 22px; font-weight: 700; color: var(--secondary); }
 
+        .cart-footer .subtotal { display: flex; justify-content: space-between; font-size: 13px; color: #666; margin-bottom: 6px; }
+
         .cart-footer .checkout-btn {
             width: 100%;
             padding: 14px;
@@ -629,13 +663,210 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
+            font-family: inherit;
+            transition: background 0.3s;
         }
+
+        .cart-footer .checkout-btn:hover { background: var(--primary); }
 
         .cart-empty { text-align: center; padding: 40px 0; }
 
         .cart-empty i { font-size: 50px; color: #ddd; margin-bottom: 15px; }
 
         .cart-empty p { font-size: 14px; color: #888; }
+
+        /* NUEVO: opciones de entrega en el carrito */
+        .delivery-title { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+
+        .delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+
+        .delivery-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 8px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--primary);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .delivery-option i { color: var(--secondary); font-size: 18px; }
+
+        .delivery-option small { color: #888; font-size: 11px; }
+
+        .delivery-option input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .delivery-option.selected { border-color: var(--secondary); background: var(--cream); }
+
+        .cart-footer .form-group { margin-bottom: 12px; }
+
+        .cart-footer .form-group textarea { height: 70px; }
+
+        .cart-login-hint {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .cart-login-hint i { color: var(--secondary); }
+
+        .order-success { text-align: center; padding: 30px 0; }
+
+        .order-success .check {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 15px;
+        }
+
+        .order-success h4 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--primary); margin-bottom: 8px; }
+
+        .order-success p { font-size: 14px; color: #666; margin-bottom: 6px; }
+
+        /* NUEVO: modal de acceso (registro e inicio de sesión) */
+        .auth-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2500;
+            padding: 20px;
+        }
+
+        .auth-modal.active { display: flex; }
+
+        .auth-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            max-height: 95vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 15px;
+            padding: 35px 30px 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .auth-card .cart-close { position: absolute; top: 15px; right: 15px; }
+
+        .auth-card .auth-logo { text-align: center; margin-bottom: 5px; }
+
+        .auth-card .auth-logo i { font-size: 30px; color: var(--secondary); }
+
+        .auth-card h3 { text-align: center; font-size: 24px; color: var(--primary); }
+
+        .auth-card .auth-sub { text-align: center; font-size: 13px; color: #888; margin-bottom: 20px; }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--cream);
+            border-radius: 25px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tabs button {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tabs button.active { background: var(--secondary); color: #fff; }
+
+        .auth-card label { display: block; font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+
+        .input-icon { position: relative; }
+
+        .input-icon i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 14px; }
+
+        .input-icon input { padding-left: 42px !important; }
+
+        .auth-error { color: #e74c3c; font-size: 12px; min-height: 18px; margin-bottom: 8px; }
+
+        .auth-card .btn { width: 100%; justify-content: center; padding: 14px; }
+
+        .auth-switch { text-align: center; font-size: 13px; color: #888; margin-top: 15px; }
+
+        .auth-switch a { color: var(--secondary); font-weight: 600; }
+
+        /* NUEVO: panel de cuenta y pedidos */
+        .account-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+        .account-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+        }
+
+        .account-head h4 { color: var(--primary); font-size: 16px; }
+
+        .account-head p { font-size: 12px; color: #888; }
+
+        .orders-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+
+        .order-card { background: var(--cream); border-radius: 12px; padding: 15px; margin-bottom: 12px; }
+
+        .order-card .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+
+        .order-card h5 { font-size: 14px; color: var(--primary); }
+
+        .order-card .status { background: var(--secondary); color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 10px; }
+
+        .order-card .meta { font-size: 11px; color: #888; margin-bottom: 8px; }
+
+        .order-card ul { list-style: none; font-size: 13px; color: #555; margin-bottom: 8px; }
+
+        .order-card .order-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--secondary); border-top: 1px dashed rgba(139,90,43,0.3); padding-top: 8px; }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
         /* NOTIFICATION */
         .notification {
@@ -685,6 +916,8 @@
             color: var(--primary);
         }
 
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
         /* RESPONSIVE */
         @media (max-width: 1024px) {
             .menu-grid { grid-template-columns: repeat(2, 1fr); }
@@ -704,6 +937,8 @@
             .menu-btn { display: block; }
             .gallery-grid { grid-template-columns: 1fr 1fr; }
             .gallery-item:nth-child(1) { grid-column: span 2; height: 250px; }
+            .user-btn .user-name { display: none; }
+            .user-btn { padding: 8px 12px; }
         }
 
         @media (max-width: 480px) {
@@ -717,6 +952,8 @@
             .gallery-grid { grid-template-columns: 1fr; }
             .gallery-item:nth-child(1) { grid-column: span 1; }
             .cart-content { width: 100%; }
+            .contact-form { padding: 25px; }
+            .auth-card { padding: 30px 20px 20px; }
         }
     </style>
 </head>
@@ -737,10 +974,13 @@
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
                 <div style="display: flex; align-items: center; gap: 20px;">
-                    <div class="cart-icon" onclick="openCart()">
+                    <button type="button" class="user-btn" id="user-btn" onclick="openAccount()">
+                        <i class="fas fa-user"></i><span class="user-name" id="user-name">Ingresar</span>
+                    </button>
+                    <button type="button" class="cart-icon" onclick="openCart()" aria-label="Abrir carrito">
                         <i class="fas fa-shopping-bag"></i>
                         <span class="count" id="cart-count">0</span>
-                    </div>
+                    </button>
                     <div class="menu-btn" onclick="openMobileMenu()">
                         <i class="fas fa-bars"></i>
                     </div>
@@ -895,10 +1135,10 @@
                     <h3>Envíanos un mensaje</h3>
                     <form id="contact-form">
                         <div class="form-group">
-                            <input type="text" placeholder="Tu nombre" required>
+                            <input type="text" id="contact-name" placeholder="Tu nombre" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="Tu correo" required>
+                            <input type="email" id="contact-email" placeholder="Tu correo" required>
                         </div>
                         <div class="form-group">
                             <textarea placeholder="Tu mensaje..." required></textarea>
@@ -922,9 +1162,9 @@
                     </a>
                     <p>Tu cafetería artesanal favorita. Servimos café de especialidad desde 2009.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 <div class="footer-links">
@@ -961,14 +1201,81 @@
         </div>
     </footer>
 
+    <!-- CARRITO -->
     <div class="cart-modal" id="cart-modal">
         <div class="cart-content">
             <div class="cart-header">
-                <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
-                <button class="cart-close" onclick="closeCart()">×</button>
+                <h3 id="cart-title"><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+                <button class="cart-close" onclick="closeCart()" aria-label="Cerrar">×</button>
             </div>
             <div class="cart-items" id="cart-items"></div>
             <div class="cart-footer" id="cart-footer"></div>
+        </div>
+    </div>
+
+    <!-- CUENTA Y PEDIDOS -->
+    <div class="cart-modal" id="account-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-user"></i> Mi Cuenta</h3>
+                <button class="cart-close" onclick="closeAccount()" aria-label="Cerrar">×</button>
+            </div>
+            <div id="account-body"></div>
+        </div>
+    </div>
+
+    <!-- REGISTRO E INICIO DE SESIÓN (con correo electrónico) -->
+    <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-card">
+            <button class="cart-close" onclick="closeAuth()" aria-label="Cerrar">×</button>
+            <div class="auth-logo"><i class="fas fa-mug-hot"></i></div>
+            <h3 id="auth-title">Bienvenido a El Aroma</h3>
+            <p class="auth-sub" id="auth-sub">Ingresa con tu correo para hacer tus pedidos</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="active" onclick="switchAuth('login')">Iniciar sesión</button>
+                <button type="button" id="tab-register" onclick="switchAuth('register')">Crear cuenta</button>
+            </div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <div class="input-icon"><i class="fas fa-envelope"></i><input type="email" id="login-email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password"></div>
+                </div>
+                <div class="auth-error" id="login-error"></div>
+                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="switchAuth('register'); return false;">Regístrate</a></p>
+            </form>
+
+            <form id="register-form" novalidate style="display: none;">
+                <div class="form-group">
+                    <label for="reg-name">Nombre completo</label>
+                    <div class="input-icon"><i class="fas fa-user"></i><input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Correo electrónico</label>
+                    <div class="input-icon"><i class="fas fa-envelope"></i><input type="email" id="reg-email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Teléfono (opcional)</label>
+                    <div class="input-icon"><i class="fas fa-phone"></i><input type="tel" id="reg-phone" placeholder="+58 412 000 0000" autocomplete="tel"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password2">Confirmar contraseña</label>
+                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="reg-password2" placeholder="Repite tu contraseña" autocomplete="new-password"></div>
+                </div>
+                <div class="auth-error" id="register-error"></div>
+                <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Crear cuenta</button>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="switchAuth('login'); return false;">Inicia sesión</a></p>
+            </form>
         </div>
     </div>
 
@@ -979,6 +1286,7 @@
         <a href="#menu" onclick="closeMobileMenu()">Menú</a>
         <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
         <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+        <a href="#" onclick="closeMobileMenu(); openAccount(); return false;">Mi cuenta</a>
     </div>
 
     <script>
@@ -993,14 +1301,44 @@
             { id: 8, name: 'Affogato', description: 'Espresso sobre helado de vainilla', price: 5.80, image: 'img/cafe-liqueurs.jpg', badge: 'Nuevo' }
         ];
 
-        let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+        const DELIVERY_FEE = 1.50;
 
+        // ---------- Almacenamiento ----------
+        function load(key, fallback) {
+            try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+        }
+        function save(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+        }
+
+        let cart = load('cafeCart', []);
+        let users = load('cafeUsers', {});          // clave: correo en minúsculas
+        let session = load('cafeSession', null);    // correo del usuario con sesión
+        let checkoutState = { mode: 'pickup', address: '', notes: '' };
+        let afterLogin = null;
+
+        const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const isValidEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+        const currentUser = () => (session && users[session]) ? users[session] : null;
+
+        async function hashPassword(password, salt) {
+            const text = salt + ':' + password;
+            if (window.crypto && crypto.subtle) {
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h = 0;
+            for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+            return 'f' + h;
+        }
+
+        // ---------- Menú ----------
         function renderMenu() {
             const grid = document.getElementById('menu-grid');
             grid.innerHTML = menuItems.map(item => `
                 <div class="menu-card">
                     <div class="menu-card-img">
-                        <img src="${item.image}" alt="${item.name}">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy">
                         ${item.badge ? `<span class="badge">${item.badge}</span>` : ''}
                     </div>
                     <div class="menu-card-content">
@@ -1008,7 +1346,7 @@
                         <p>${item.description}</p>
                         <div class="menu-card-footer">
                             <span class="price">$${item.price.toFixed(2)}</span>
-                            <button class="add-btn" onclick="addToCart(${item.id})">
+                            <button class="add-btn" onclick="addToCart(${item.id})" aria-label="Agregar ${item.name} al carrito">
                                 <i class="fas fa-plus"></i>
                             </button>
                         </div>
@@ -1017,6 +1355,7 @@
             `).join('');
         }
 
+        // ---------- Carrito ----------
         function addToCart(id) {
             const item = menuItems.find(i => i.id === id);
             const existing = cart.find(c => c.id === id);
@@ -1045,18 +1384,25 @@
                     removeFromCart(id);
                 } else {
                     saveCart();
+                    updateCartCount();
                     renderCart();
                 }
             }
         }
 
         function saveCart() {
-            localStorage.setItem('cafeCart', JSON.stringify(cart));
+            save('cafeCart', cart);
         }
 
         function updateCartCount() {
             const count = cart.reduce((sum, item) => sum + item.quantity, 0);
             document.getElementById('cart-count').textContent = count;
+        }
+
+        function cartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const delivery = (checkoutState.mode === 'delivery' && subtotal > 0) ? DELIVERY_FEE : 0;
+            return { subtotal, delivery, total: subtotal + delivery };
         }
 
         function openCart() {
@@ -1071,50 +1417,235 @@
         function renderCart() {
             const cartItems = document.getElementById('cart-items');
             const cartFooter = document.getElementById('cart-footer');
+            document.getElementById('cart-title').innerHTML = '<i class="fas fa-shopping-bag"></i> Tu Carrito';
 
             if (cart.length === 0) {
-                cartItems.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Tu carrito está vacío</p></div>';
+                cartItems.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Tu carrito está vacío</p><a href="#menu" class="btn" style="margin-top: 15px;" onclick="closeCart()"><i class="fas fa-coffee"></i> Ver Menú</a></div>';
                 cartFooter.innerHTML = '';
-            } else {
-                cartItems.innerHTML = cart.map(item => `
-                    <div class="cart-item">
-                        <img src="${item.image}" alt="${item.name}">
-                        <div class="cart-item-info">
-                            <h4>${item.name}</h4>
-                            <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
-                        </div>
-                        <div class="cart-item-actions">
-                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
-                            <span>${item.quantity}</span>
-                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
-                        </div>
-                        <span class="remove-item" onclick="removeFromCart(${item.id})">×</span>
-                    </div>
-                `).join('');
-
-                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-                cartFooter.innerHTML = `
-                    <div class="total">
-                        <h4>Total:</h4>
-                        <span>$${total.toFixed(2)}</span>
-                    </div>
-                    <button class="checkout-btn" onclick="checkout()">
-                        <i class="fas fa-credit-card"></i> Finalizar Pedido
-                    </button>
-                `;
+                return;
             }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button onclick="updateQuantity(${item.id}, -1)" aria-label="Quitar uno">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" aria-label="Agregar uno">+</button>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Eliminar">×</button>
+                </div>
+            `).join('');
+
+            const t = cartTotals();
+            const user = currentUser();
+            cartFooter.innerHTML = `
+                <p class="delivery-title">¿Cómo quieres recibirlo?</p>
+                <div class="delivery-options">
+                    <label class="delivery-option ${checkoutState.mode === 'pickup' ? 'selected' : ''}">
+                        <input type="radio" name="delivery" value="pickup" ${checkoutState.mode === 'pickup' ? 'checked' : ''} onchange="setDeliveryMode('pickup')">
+                        <i class="fas fa-store"></i> Recoger en tienda <small>Listo en 15 min</small>
+                    </label>
+                    <label class="delivery-option ${checkoutState.mode === 'delivery' ? 'selected' : ''}">
+                        <input type="radio" name="delivery" value="delivery" ${checkoutState.mode === 'delivery' ? 'checked' : ''} onchange="setDeliveryMode('delivery')">
+                        <i class="fas fa-motorcycle"></i> A domicilio <small>+$${DELIVERY_FEE.toFixed(2)}</small>
+                    </label>
+                </div>
+                ${checkoutState.mode === 'delivery' ? `
+                <div class="form-group">
+                    <input type="text" id="checkout-address" placeholder="Dirección de entrega" value="${escapeHTML(checkoutState.address)}" oninput="checkoutState.address = this.value">
+                </div>` : ''}
+                <div class="form-group">
+                    <textarea id="checkout-notes" placeholder="Notas para el barista (opcional)" oninput="checkoutState.notes = this.value">${escapeHTML(checkoutState.notes)}</textarea>
+                </div>
+                ${user ? '' : '<div class="cart-login-hint"><i class="fas fa-info-circle"></i> Inicia sesión o crea tu cuenta con tu correo para finalizar el pedido.</div>'}
+                <div class="subtotal"><span>Subtotal</span><span>$${t.subtotal.toFixed(2)}</span></div>
+                ${t.delivery ? `<div class="subtotal"><span>Envío</span><span>$${t.delivery.toFixed(2)}</span></div>` : ''}
+                <div class="total">
+                    <h4>Total:</h4>
+                    <span>$${t.total.toFixed(2)}</span>
+                </div>
+                <div class="auth-error" id="checkout-error"></div>
+                <button class="checkout-btn" onclick="checkout()">
+                    <i class="fas ${user ? 'fa-check' : 'fa-sign-in-alt'}"></i> ${user ? 'Finalizar Pedido' : 'Iniciar sesión y pedir'}
+                </button>
+                <p style="font-size: 11px; color: #888; text-align: center; margin-top: 8px;">Pagas al recoger o al recibir tu pedido.</p>
+            `;
+        }
+
+        function setDeliveryMode(mode) {
+            checkoutState.mode = mode;
+            renderCart();
         }
 
         function checkout() {
-            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            alert(`Total a pagar: $${total.toFixed(2)}\n\n¡Gracias por tu pedido! Te contactaremos pronto.`);
+            const user = currentUser();
+            if (!user) {
+                openAuth('login', 'Inicia sesión para finalizar tu pedido', () => openCart());
+                return;
+            }
+            if (checkoutState.mode === 'delivery' && checkoutState.address.trim().length < 6) {
+                document.getElementById('checkout-error').textContent = 'Escribe la dirección de entrega.';
+                return;
+            }
+
+            const t = cartTotals();
+            const order = {
+                id: String(Date.now()).slice(-6),
+                date: new Date().toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }),
+                items: cart.map(i => ({ name: i.name, quantity: i.quantity, price: i.price })),
+                mode: checkoutState.mode,
+                address: checkoutState.mode === 'delivery' ? checkoutState.address.trim() : '',
+                notes: checkoutState.notes.trim(),
+                subtotal: t.subtotal,
+                delivery: t.delivery,
+                total: t.total,
+                status: 'En preparación'
+            };
+            user.orders = user.orders || [];
+            user.orders.push(order);
+            save('cafeUsers', users);
+
             cart = [];
+            checkoutState.notes = '';
             saveCart();
             updateCartCount();
-            closeCart();
+
+            document.getElementById('cart-title').innerHTML = '<i class="fas fa-check-circle"></i> Pedido confirmado';
+            document.getElementById('cart-items').innerHTML = `
+                <div class="order-success">
+                    <div class="check"><i class="fas fa-mug-hot"></i></div>
+                    <h4>¡Gracias, ${escapeHTML(user.name.split(' ')[0])}!</h4>
+                    <p>Tu pedido <strong>#${order.id}</strong> fue recibido.</p>
+                    <p>Total: <strong>$${order.total.toFixed(2)}</strong></p>
+                    <p>${order.mode === 'delivery' ? 'Lo llevaremos a tu dirección muy pronto.' : 'Pasa a recogerlo en unos 15 minutos.'}</p>
+                </div>`;
+            document.getElementById('cart-footer').innerHTML = `
+                <button class="checkout-btn" onclick="closeCart(); openAccount();"><i class="fas fa-receipt"></i> Ver mis pedidos</button>`;
             showNotification('¡Pedido realizado con éxito!');
         }
 
+        // ---------- Registro e inicio de sesión ----------
+        function openAuth(tab, subtitle, callback) {
+            afterLogin = callback || null;
+            document.getElementById('auth-sub').textContent = subtitle || 'Ingresa con tu correo para hacer tus pedidos';
+            switchAuth(tab || 'login');
+            closeCart();
+            document.getElementById('auth-modal').classList.add('active');
+            setTimeout(() => document.getElementById(tab === 'register' ? 'reg-name' : 'login-email').focus(), 50);
+        }
+
+        function closeAuth() {
+            document.getElementById('auth-modal').classList.remove('active');
+        }
+
+        function switchAuth(tab) {
+            const isRegister = tab === 'register';
+            document.getElementById('login-form').style.display = isRegister ? 'none' : 'block';
+            document.getElementById('register-form').style.display = isRegister ? 'block' : 'none';
+            document.getElementById('tab-login').classList.toggle('active', !isRegister);
+            document.getElementById('tab-register').classList.toggle('active', isRegister);
+            document.getElementById('login-error').textContent = '';
+            document.getElementById('register-error').textContent = '';
+            if (isRegister && !document.getElementById('reg-email').value) {
+                document.getElementById('reg-email').value = document.getElementById('login-email').value;
+            }
+        }
+
+        function finishLogin(message) {
+            updateUserButton();
+            closeAuth();
+            showNotification(message);
+            if (afterLogin) { const cb = afterLogin; afterLogin = null; cb(); }
+        }
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const error = document.getElementById('register-error');
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const pass = document.getElementById('reg-password').value;
+            const pass2 = document.getElementById('reg-password2').value;
+
+            if (name.length < 2) { error.textContent = 'Escribe tu nombre.'; return; }
+            if (!isValidEmail(email)) { error.textContent = 'Escribe un correo electrónico válido.'; return; }
+            if (users[email]) { error.textContent = 'Ya existe una cuenta con ese correo. Inicia sesión.'; return; }
+            if (pass.length < 8) { error.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+            if (pass !== pass2) { error.textContent = 'Las contraseñas no coinciden.'; return; }
+
+            const salt = Math.random().toString(36).slice(2, 10);
+            users[email] = { name, email, phone, salt, hash: await hashPassword(pass, salt), orders: [], createdAt: new Date().toISOString() };
+            session = email;
+            save('cafeUsers', users);
+            save('cafeSession', session);
+            e.target.reset();
+            finishLogin(`¡Bienvenido, ${name.split(' ')[0]}! Tu cuenta está lista.`);
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const error = document.getElementById('login-error');
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+
+            if (!isValidEmail(email)) { error.textContent = 'Escribe el correo con el que te registraste.'; return; }
+            const user = users[email];
+            if (!user || user.hash !== await hashPassword(pass, user.salt)) { error.textContent = 'Correo o contraseña incorrectos.'; return; }
+
+            session = email;
+            save('cafeSession', session);
+            e.target.reset();
+            finishLogin(`Hola de nuevo, ${user.name.split(' ')[0]}`);
+        });
+
+        function updateUserButton() {
+            const user = currentUser();
+            document.getElementById('user-name').textContent = user ? user.name.split(' ')[0] : 'Ingresar';
+        }
+
+        function logout() {
+            session = null;
+            save('cafeSession', null);
+            updateUserButton();
+            closeAccount();
+            showNotification('Cerraste sesión');
+        }
+
+        // ---------- Mi cuenta y pedidos ----------
+        function openAccount() {
+            const user = currentUser();
+            if (!user) { openAuth('login'); return; }
+            const orders = (user.orders || []).slice().reverse();
+            document.getElementById('account-body').innerHTML = `
+                <div class="account-head">
+                    <div class="account-avatar">${escapeHTML(user.name.charAt(0).toUpperCase())}</div>
+                    <div><h4>${escapeHTML(user.name)}</h4><p>${escapeHTML(user.email)}${user.phone ? ' · ' + escapeHTML(user.phone) : ''}</p></div>
+                </div>
+                <p class="orders-title">Mis pedidos</p>
+                ${orders.length ? orders.map(o => `
+                    <div class="order-card">
+                        <div class="order-top"><h5>Pedido #${escapeHTML(o.id)}</h5><span class="status">${escapeHTML(o.status)}</span></div>
+                        <p class="meta">${escapeHTML(o.date)} · ${o.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}</p>
+                        <ul>${o.items.map(i => `<li>${i.quantity} × ${escapeHTML(i.name)}</li>`).join('')}</ul>
+                        <div class="order-total"><span>Total</span><span>$${o.total.toFixed(2)}</span></div>
+                    </div>`).join('') : `
+                    <div class="cart-empty"><i class="fas fa-receipt"></i><p>Aún no tienes pedidos</p>
+                    <a href="#menu" class="btn" style="margin-top: 15px;" onclick="closeAccount()"><i class="fas fa-coffee"></i> Ver Menú</a></div>`}
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+            `;
+            document.getElementById('account-modal').classList.add('active');
+        }
+
+        function closeAccount() {
+            document.getElementById('account-modal').classList.remove('active');
+        }
+
+        // ---------- Utilidades ----------
         function showNotification(message) {
             const existing = document.querySelector('.notification');
             if (existing) existing.remove();
@@ -1135,6 +1666,8 @@
 
         document.getElementById('contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
+            const email = document.getElementById('contact-email').value.trim();
+            if (!isValidEmail(email)) { showNotification('Escribe un correo válido.'); return; }
             showNotification('¡Mensaje enviado! Te responderemos pronto.');
             e.target.reset();
         });
@@ -1143,8 +1676,21 @@
             if (e.target.id === 'cart-modal') closeCart();
         });
 
+        document.getElementById('account-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'account-modal') closeAccount();
+        });
+
+        document.getElementById('auth-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'auth-modal') closeAuth();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeAuth(); closeCart(); closeAccount(); closeMobileMenu(); }
+        });
+
         renderMenu();
         updateCartCount();
+        updateUserButton();
     </script>
 </body>
 </html>
