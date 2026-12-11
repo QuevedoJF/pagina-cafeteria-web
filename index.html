@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="El Aroma - Cafetería artesanal de especialidad en Caracas. Explora nuestro menú, ordena para recoger o a domicilio y gestiona tus pedidos desde tu cuenta.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C1810'/%3E%3Cpath d='M16 26h24v14a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V26zm24 4h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%23D4A574' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 18c0-3 3-3 3-6m6 6c0-3 3-3 3-6' fill='none' stroke='%23F5EBE0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
     <title>El Aroma - Cafetería Artesanal</title>
-    <meta name="claude:search" content="Sitio de la cafetería El Aroma con menú, galería, testimonios y contacto. El visitante crea una cuenta con su correo, inicia sesión, agrega cafés al carrito, elige recoger o envío a domicilio y consulta sus pedidos. Diseño cálido en tonos café y crema con tipografía Playfair Display.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -15,23 +16,26 @@
             --secondary: #8B5A2B;
             --accent: #D4A574;
             --cream: #F5EBE0;
-            --light: #FDFbf7;
+            --light: #FDFBF7;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
 
         body {
             font-family: 'Poppins', sans-serif;
             background: var(--light);
             color: #333;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
 
         a { text-decoration: none; color: inherit; }
+
+        img { max-width: 100%; display: block; }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
@@ -46,12 +50,23 @@
             border-radius: 25px;
             font-size: 14px;
             font-weight: 500;
+            font-family: inherit;
             cursor: pointer;
             transition: all 0.3s;
-            font-family: inherit;
         }
 
         .btn:hover { background: var(--primary); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
 
         /* HEADER */
         header {
@@ -60,21 +75,24 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            padding: 15px 0;
-            background: rgba(255,255,255,0.95);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 14px 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .logo i { font-size: 24px; color: var(--secondary); }
@@ -88,7 +106,7 @@
 
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 28px;
             list-style: none;
         }
 
@@ -101,43 +119,20 @@
 
         .nav-links a:hover { color: var(--secondary); }
 
-        .cart-icon {
-            position: relative;
-            font-size: 20px;
-            cursor: pointer;
-            color: var(--primary);
-            background: none;
-            border: none;
-            width: 40px;
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cart-icon .count {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background: var(--secondary);
-            color: #fff;
-            font-size: 10px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
+        .nav-actions {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        /* NUEVO: botón de cuenta */
         .user-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             background: var(--cream);
             color: var(--primary);
-            border: none;
+            border: 1px solid rgba(139, 90, 43, 0.2);
             border-radius: 25px;
             padding: 8px 16px;
             font-family: inherit;
@@ -149,9 +144,68 @@
 
         .user-btn i { color: var(--secondary); }
 
-        .user-btn:hover { background: var(--accent); }
+        .user-btn:hover { background: var(--accent); color: var(--primary); }
 
-        .menu-btn { display: none; font-size: 24px; cursor: pointer; }
+        .user-btn.logged-in {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .user-btn.logged-in i { color: var(--accent); }
+
+        .user-btn.logged-in:hover { background: var(--secondary); border-color: var(--secondary); }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--primary);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .cart-icon:hover { background: var(--cream); }
+
+        .cart-icon .count {
+            position: absolute;
+            top: 2px;
+            right: 0;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-btn:hover { background: var(--cream); }
 
         /* HERO */
         .hero {
@@ -159,7 +213,7 @@
             display: flex;
             align-items: center;
             background: linear-gradient(135deg, var(--cream) 0%, var(--light) 100%);
-            padding-top: 80px;
+            padding: 100px 0 60px;
         }
 
         .hero-content {
@@ -181,7 +235,7 @@
 
         .hero-text h1 {
             font-size: 48px;
-            line-height: 1.1;
+            line-height: 1.12;
             color: var(--primary);
             margin-bottom: 15px;
         }
@@ -194,15 +248,20 @@
             margin-bottom: 25px;
         }
 
-        .hero-buttons { display: flex; gap: 15px; }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
 
         .hero-image { text-align: center; }
 
         .hero-image img {
             width: 100%;
             max-width: 400px;
+            margin: 0 auto;
             border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
-            box-shadow: 0 30px 60px rgba(44,24,16,0.2);
+            box-shadow: 0 30px 60px rgba(44, 24, 16, 0.2);
             animation: float 4s ease-in-out infinite;
         }
 
@@ -244,19 +303,23 @@
             align-items: center;
         }
 
-        .about-images { position: relative; }
+        .about-images {
+            position: relative;
+            padding-bottom: 24px;
+            padding-right: 16px;
+        }
 
         .about-images img {
             width: 100%;
             border-radius: 15px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
         }
 
         .about-images img:last-child {
             position: absolute;
-            bottom: -20px;
-            right: -20px;
-            width: 55%;
+            bottom: 0;
+            right: 0;
+            width: 52%;
             border: 5px solid var(--light);
         }
 
@@ -267,6 +330,7 @@
             color: var(--primary);
             border-radius: 20px;
             font-size: 12px;
+            font-weight: 500;
             margin-bottom: 12px;
         }
 
@@ -305,6 +369,7 @@
             justify-content: center;
             color: var(--secondary);
             font-size: 16px;
+            flex-shrink: 0;
         }
 
         .about-feature span { font-size: 13px; font-weight: 600; color: var(--primary); }
@@ -322,10 +387,12 @@
             background: #fff;
             border-radius: 15px;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transition: all 0.3s;
         }
 
-        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .menu-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12); }
 
         .menu-card-img { height: 180px; overflow: hidden; position: relative; background: var(--accent); }
 
@@ -349,11 +416,16 @@
             font-size: 11px;
         }
 
-        .menu-card-content { padding: 20px; }
+        .menu-card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
         .menu-card-content h3 { font-size: 18px; color: var(--primary); margin-bottom: 6px; }
 
-        .menu-card-content p { font-size: 12px; color: #888; margin-bottom: 12px; }
+        .menu-card-content p { font-size: 12px; color: #777; margin-bottom: 14px; flex: 1; }
 
         .menu-card-footer {
             display: flex;
@@ -373,6 +445,9 @@
             font-size: 16px;
             cursor: pointer;
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .menu-card-footer .add-btn:hover { background: var(--secondary); color: #fff; }
@@ -390,11 +465,10 @@
             position: relative;
             overflow: hidden;
             border-radius: 12px;
-            cursor: pointer;
             height: 220px;
         }
 
-        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 100%; }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 100%; min-height: 455px; }
 
         .gallery-item img {
             width: 100%;
@@ -421,15 +495,18 @@
         }
 
         .testimonial-card {
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.06);
             padding: 30px;
             border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .testimonial-card .quote { font-size: 30px; color: var(--accent); margin-bottom: 10px; }
 
-        .testimonial-card p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+        .testimonial-card p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; color: rgba(255, 255, 255, 0.92); }
 
         .testimonial-card .client { display: flex; align-items: center; gap: 12px; }
 
@@ -439,9 +516,10 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--accent);
+            flex-shrink: 0;
         }
 
-        .testimonial-card .client-info h4 { font-size: 14px; font-family: 'Poppins', sans-serif; }
+        .testimonial-card .client-info h4 { font-size: 14px; font-family: 'Poppins', sans-serif; color: #fff; }
 
         .testimonial-card .client-info span { font-size: 12px; color: var(--accent); }
 
@@ -482,17 +560,17 @@
             background: #fff;
             padding: 40px;
             border-radius: 15px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
         }
 
         .contact-form h3 { font-size: 22px; color: var(--primary); margin-bottom: 25px; }
 
-        .form-group { margin-bottom: 18px; }
+        .form-group { margin-bottom: 16px; }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 14px 16px;
+            padding: 13px 15px;
             border: 2px solid #eee;
             border-radius: 10px;
             font-size: 14px;
@@ -502,6 +580,12 @@
 
         .form-group input:focus,
         .form-group textarea:focus { outline: none; border-color: var(--secondary); }
+
+        .form-group input:disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
 
         .form-group textarea { resize: none; height: 120px; }
 
@@ -519,14 +603,14 @@
 
         .footer-brand .logo span { color: #fff; }
 
-        .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; }
+        .footer-brand p { font-size: 13px; color: rgba(255, 255, 255, 0.65); line-height: 1.7; margin-bottom: 20px; }
 
         .social-links { display: flex; gap: 10px; }
 
         .social-links a {
             width: 38px;
             height: 38px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -542,29 +626,26 @@
 
         .footer-links ul { list-style: none; }
 
-        .footer-links ul li { margin-bottom: 10px; font-size: 13px; color: rgba(255,255,255,0.6); }
+        .footer-links ul li { margin-bottom: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.65); }
 
-        .footer-links ul li a { font-size: 13px; color: rgba(255,255,255,0.6); transition: color 0.3s; }
+        .footer-links ul li a { font-size: 13px; color: rgba(255, 255, 255, 0.65); transition: color 0.3s; }
 
         .footer-links ul li a:hover { color: var(--accent); }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 25px;
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: rgba(255,255,255,0.5);
+            color: rgba(255, 255, 255, 0.55);
         }
 
-        /* CART */
+        /* DRAWERS: CART & ACCOUNT */
         .cart-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
+            inset: 0;
+            background: rgba(20, 12, 8, 0.55);
             display: none;
             justify-content: flex-end;
             z-index: 2000;
@@ -573,12 +654,13 @@
         .cart-modal.active { display: flex; }
 
         .cart-content {
-            width: 400px;
+            width: 420px;
+            max-width: 100%;
             height: 100%;
             background: #fff;
             padding: 25px;
             overflow-y: auto;
-            animation: slideIn 0.3s ease;
+            animation: slideIn 0.25s ease;
         }
 
         @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
@@ -587,12 +669,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
             border-bottom: 1px solid #eee;
         }
 
-        .cart-header h3 { font-size: 20px; color: var(--primary); }
+        .cart-header h3 { font-size: 20px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
 
         .cart-close {
             width: 36px;
@@ -603,9 +685,15 @@
             font-size: 20px;
             cursor: pointer;
             color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
         }
 
-        .cart-items { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+        .cart-close:hover { background: var(--accent); color: #fff; }
+
+        .cart-items { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
 
         .cart-item {
             display: flex;
@@ -616,15 +704,15 @@
             align-items: center;
         }
 
-        .cart-item img { width: 65px; height: 65px; border-radius: 8px; object-fit: cover; }
+        .cart-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
-        .cart-item-info { flex: 1; }
+        .cart-item-info { flex: 1; min-width: 0; }
 
-        .cart-item-info h4 { font-size: 14px; color: var(--primary); }
+        .cart-item-info h4 { font-size: 14px; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .cart-item-info p { font-size: 13px; color: var(--secondary); }
 
-        .cart-item-actions { display: flex; align-items: center; gap: 8px; }
+        .cart-item-actions { display: flex; align-items: center; gap: 6px; }
 
         .cart-item-actions button {
             width: 28px;
@@ -636,7 +724,15 @@
             font-size: 12px;
         }
 
-        .cart-item .remove-item { color: #e74c3c; cursor: pointer; font-size: 18px; margin-left: 8px; background: none; border: none; }
+        .cart-item .remove-item {
+            color: #c0392b;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 4px;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
 
         .cart-footer { border-top: 1px solid #eee; padding-top: 20px; }
 
@@ -644,7 +740,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .cart-footer .total h4 { font-size: 16px; color: var(--primary); }
@@ -669,18 +765,21 @@
 
         .cart-footer .checkout-btn:hover { background: var(--primary); }
 
-        .cart-empty { text-align: center; padding: 40px 0; }
+        .cart-footer .checkout-btn:disabled { background: #b8a89c; cursor: not-allowed; }
 
-        .cart-empty i { font-size: 50px; color: #ddd; margin-bottom: 15px; }
+        .cart-empty { text-align: center; padding: 36px 0; }
+
+        .cart-empty i { font-size: 48px; color: #ddd; margin-bottom: 14px; }
 
         .cart-empty p { font-size: 14px; color: #888; }
 
-        /* NUEVO: opciones de entrega en el carrito */
+        /* ENTREGA EN EL CARRITO */
         .delivery-title { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
 
         .delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
 
         .delivery-option {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -692,12 +791,12 @@
             font-size: 13px;
             color: var(--primary);
             text-align: center;
-            transition: all 0.3s;
+            transition: all 0.25s;
         }
 
         .delivery-option i { color: var(--secondary); font-size: 18px; }
 
-        .delivery-option small { color: #888; font-size: 11px; }
+        .delivery-option small { color: #777; font-size: 11px; }
 
         .delivery-option input { position: absolute; opacity: 0; pointer-events: none; }
 
@@ -719,9 +818,9 @@
             margin-bottom: 12px;
         }
 
-        .cart-login-hint i { color: var(--secondary); }
+        .cart-login-hint i { color: var(--secondary); flex-shrink: 0; }
 
-        .order-success { text-align: center; padding: 30px 0; }
+        .order-success { text-align: center; padding: 26px 0; }
 
         .order-success .check {
             width: 70px;
@@ -740,86 +839,7 @@
 
         .order-success p { font-size: 14px; color: #666; margin-bottom: 6px; }
 
-        /* NUEVO: modal de acceso (registro e inicio de sesión) */
-        .auth-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2500;
-            padding: 20px;
-        }
-
-        .auth-modal.active { display: flex; }
-
-        .auth-card {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-            max-height: 95vh;
-            overflow-y: auto;
-            background: #fff;
-            border-radius: 15px;
-            padding: 35px 30px 30px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-            animation: popIn 0.3s ease;
-        }
-
-        @keyframes popIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-        .auth-card .cart-close { position: absolute; top: 15px; right: 15px; }
-
-        .auth-card .auth-logo { text-align: center; margin-bottom: 5px; }
-
-        .auth-card .auth-logo i { font-size: 30px; color: var(--secondary); }
-
-        .auth-card h3 { text-align: center; font-size: 24px; color: var(--primary); }
-
-        .auth-card .auth-sub { text-align: center; font-size: 13px; color: #888; margin-bottom: 20px; }
-
-        .auth-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: var(--cream);
-            border-radius: 25px;
-            padding: 4px;
-            margin-bottom: 20px;
-        }
-
-        .auth-tabs button {
-            border: none;
-            background: transparent;
-            padding: 10px;
-            border-radius: 25px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .auth-tabs button.active { background: var(--secondary); color: #fff; }
-
-        .auth-card label { display: block; font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
-
-        .input-icon { position: relative; }
-
-        .input-icon i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 14px; }
-
-        .input-icon input { padding-left: 42px !important; }
-
-        .auth-error { color: #e74c3c; font-size: 12px; min-height: 18px; margin-bottom: 8px; }
-
-        .auth-card .btn { width: 100%; justify-content: center; padding: 14px; }
-
-        .auth-switch { text-align: center; font-size: 13px; color: #888; margin-top: 15px; }
-
-        .auth-switch a { color: var(--secondary); font-weight: 600; }
-
-        /* NUEVO: panel de cuenta y pedidos */
+        /* ACCOUNT & ORDERS */
         .account-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 
         .account-avatar {
@@ -833,27 +853,36 @@
             justify-content: center;
             font-family: 'Playfair Display', serif;
             font-size: 22px;
+            flex-shrink: 0;
         }
 
         .account-head h4 { color: var(--primary); font-size: 16px; }
 
-        .account-head p { font-size: 12px; color: #888; }
+        .account-head p { font-size: 12px; color: #777; word-break: break-word; }
 
         .orders-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--primary); margin-bottom: 12px; }
 
         .order-card { background: var(--cream); border-radius: 12px; padding: 15px; margin-bottom: 12px; }
 
-        .order-card .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .order-card .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
 
         .order-card h5 { font-size: 14px; color: var(--primary); }
 
-        .order-card .status { background: var(--secondary); color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 10px; }
+        .order-card .status { background: var(--secondary); color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
 
-        .order-card .meta { font-size: 11px; color: #888; margin-bottom: 8px; }
+        .order-card .meta { font-size: 11px; color: #777; margin-bottom: 8px; }
 
         .order-card ul { list-style: none; font-size: 13px; color: #555; margin-bottom: 8px; }
 
-        .order-card .order-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--secondary); border-top: 1px dashed rgba(139,90,43,0.3); padding-top: 8px; }
+        .order-card .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--secondary);
+            border-top: 1px dashed rgba(139, 90, 43, 0.3);
+            padding-top: 8px;
+        }
 
         .logout-btn {
             width: 100%;
@@ -866,19 +895,243 @@
             font-family: inherit;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s;
         }
+
+        .logout-btn:hover { background: var(--secondary); color: #fff; }
+
+        /* AUTH MODAL */
+        .auth-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 12, 8, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2500;
+            padding: 16px;
+        }
+
+        .auth-modal.active { display: flex; }
+
+        .auth-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 32px 28px 26px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.24);
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .auth-card .cart-close { position: absolute; top: 14px; right: 14px; }
+
+        .auth-card .auth-logo { text-align: center; margin-bottom: 4px; }
+
+        .auth-card .auth-logo i { font-size: 28px; color: var(--secondary); }
+
+        .auth-card h3 { text-align: center; font-size: 24px; color: var(--primary); }
+
+        .auth-card .auth-sub { text-align: center; font-size: 13px; color: #777; margin-bottom: 18px; }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--cream);
+            border-radius: 25px;
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+
+        .auth-tabs button {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .auth-tabs button.active { background: var(--secondary); color: #fff; }
+
+        .auth-card label { display: block; font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+
+        .input-icon { position: relative; }
+
+        .input-icon > i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .input-icon input { padding-left: 40px !important; }
+
+        .input-icon .has-toggle { padding-right: 42px !important; }
+
+        .toggle-pass {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        .toggle-pass:hover { color: var(--primary); }
+
+        .auth-alert {
+            display: none;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 14px;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .auth-alert.visible { display: flex; }
+
+        .auth-alert.error { background: #fdecea; color: #9b1c1c; border: 1px solid #f8b4b4; }
+
+        .auth-alert.warning { background: #fef6e4; color: #8a4b08; border: 1px solid #f6d38b; }
+
+        .auth-alert.success { background: #eaf7ee; color: #1b6535; border: 1px solid #a7dfb9; }
+
+        .attempts-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            background: var(--light);
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .attempts-bar.visible { display: flex; }
+
+        .attempts-dots { display: flex; gap: 5px; flex-shrink: 0; }
+
+        .attempts-dot { width: 9px; height: 9px; border-radius: 50%; background: #e2d6ca; }
+
+        .attempts-dot.used { background: #c0392b; }
+
+        .captcha-box {
+            display: none;
+            padding: 14px;
+            margin-bottom: 16px;
+            background: var(--cream);
+            border: 1px solid rgba(139, 90, 43, 0.25);
+            border-radius: 12px;
+        }
+
+        .captcha-box.visible { display: block; }
+
+        .captcha-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .captcha-title i { color: var(--secondary); flex-shrink: 0; }
+
+        .captcha-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .captcha-img {
+            border-radius: 8px;
+            border: 1px solid rgba(44, 24, 16, 0.15);
+            background: #fff;
+            width: 210px;
+            max-width: calc(100% - 52px);
+            height: auto;
+        }
+
+        .captcha-refresh {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 90, 43, 0.3);
+            background: #fff;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .captcha-refresh:hover { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
+        .auth-error { color: #c0392b; font-size: 12px; min-height: 18px; margin-bottom: 8px; }
+
+        .auth-card .btn { width: 100%; justify-content: center; padding: 13px; border-radius: 10px; }
+
+        .auth-card .btn:disabled { background: #b8a89c; cursor: not-allowed; }
+
+        .auth-demo-hint {
+            margin-top: 12px;
+            padding: 9px 12px;
+            background: var(--light);
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+            font-size: 11.5px;
+            color: #666;
+            text-align: center;
+        }
+
+        .auth-demo-hint strong { color: var(--primary); }
+
+        .auth-switch { text-align: center; font-size: 13px; color: #777; margin-top: 14px; }
+
+        .auth-switch a { color: var(--secondary); font-weight: 600; }
 
         /* NOTIFICATION */
         .notification {
             position: fixed;
             bottom: 20px;
             right: 20px;
+            max-width: calc(100vw - 40px);
             background: var(--primary);
             color: #fff;
-            padding: 12px 24px;
+            padding: 12px 20px;
             border-radius: 10px;
             font-size: 13px;
             z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             animation: slideInNotif 0.3s ease;
         }
 
@@ -890,70 +1143,96 @@
         /* MOBILE MENU */
         .mobile-menu {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: var(--light);
             z-index: 1500;
             display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 25px;
+            gap: 24px;
+            padding: 24px;
         }
 
         .mobile-menu.active { display: flex; }
 
-        .mobile-menu a { font-size: 22px; color: var(--primary); font-family: 'Playfair Display', serif; }
+        .mobile-menu a { font-size: 24px; color: var(--primary); font-family: 'Playfair Display', serif; }
 
         .mobile-close {
             position: absolute;
-            top: 20px;
+            top: 18px;
             right: 20px;
-            font-size: 28px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            font-size: 26px;
             cursor: pointer;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
 
         /* RESPONSIVE */
         @media (max-width: 1024px) {
+            .hero-text h1 { font-size: 40px; }
             .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 768px) {
-            .hero-content { grid-template-columns: 1fr; text-align: center; }
-            .hero-text h1 { font-size: 36px; }
+            section { padding: 60px 0; }
+            .hero { min-height: auto; padding: 108px 0 60px; }
+            .hero-content { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+            .hero-text h1 { font-size: 34px; }
+            .hero-text p { font-size: 15px; }
             .hero-buttons { justify-content: center; }
-            .hero-image { display: none; }
+            .hero-image img { max-width: 280px; }
             .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-images { padding: 0; }
             .about-images img:last-child { display: none; }
-            .testimonial-grid { grid-template-columns: 1fr; }
-            .contact-grid { grid-template-columns: 1fr; }
+            .testimonial-grid { grid-template-columns: 1fr; gap: 20px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 32px; }
             .nav-links { display: none; }
-            .menu-btn { display: block; }
+            .menu-btn { display: inline-flex; }
             .gallery-grid { grid-template-columns: 1fr 1fr; }
-            .gallery-item:nth-child(1) { grid-column: span 2; height: 250px; }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; min-height: 240px; height: 240px; }
             .user-btn .user-name { display: none; }
             .user-btn { padding: 8px 12px; }
         }
 
         @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .logo span { font-size: 19px; }
             .hero-text h1 { font-size: 28px; }
+            .section-title { margin-bottom: 34px; }
             .section-title h2 { font-size: 28px; }
+            .about-content h2 { font-size: 26px; }
             .menu-grid { grid-template-columns: 1fr; }
             .about-features { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+            .footer-brand .logo { justify-content: center; }
             .social-links { justify-content: center; }
             .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
             .gallery-grid { grid-template-columns: 1fr; }
-            .gallery-item:nth-child(1) { grid-column: span 1; }
-            .cart-content { width: 100%; }
-            .contact-form { padding: 25px; }
-            .auth-card { padding: 30px 20px 20px; }
+            .gallery-item:nth-child(1) { grid-column: span 1; height: 220px; min-height: 220px; }
+            .cart-content { width: 100%; padding: 20px 16px; }
+            .contact-form { padding: 24px 18px; }
+            .auth-card { padding: 26px 18px 20px; }
+            .notification { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+        }
+
+        @media (max-width: 360px) {
+            .delivery-options { grid-template-columns: 1fr; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -962,7 +1241,7 @@
     <header>
         <div class="container">
             <nav>
-                <a href="#" class="logo">
+                <a href="#inicio" class="logo">
                     <i class="fas fa-mug-hot"></i>
                     <span>El Aroma</span>
                 </a>
@@ -973,198 +1252,196 @@
                     <li><a href="#galeria">Galería</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
-                <div style="display: flex; align-items: center; gap: 20px;">
-                    <button type="button" class="user-btn" id="user-btn" onclick="openAccount()">
+                <div class="nav-actions">
+                    <button type="button" class="user-btn" id="user-btn" onclick="openAccount()" aria-label="Iniciar sesión o ver cuenta">
                         <i class="fas fa-user"></i><span class="user-name" id="user-name">Ingresar</span>
                     </button>
                     <button type="button" class="cart-icon" onclick="openCart()" aria-label="Abrir carrito">
                         <i class="fas fa-shopping-bag"></i>
                         <span class="count" id="cart-count">0</span>
                     </button>
-                    <div class="menu-btn" onclick="openMobileMenu()">
+                    <button type="button" class="menu-btn" onclick="openMobileMenu()" aria-label="Abrir menú de navegación">
                         <i class="fas fa-bars"></i>
-                    </div>
+                    </button>
                 </div>
             </nav>
         </div>
     </header>
 
-    <section class="hero" id="inicio">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <span class="tag">Bienvenidos a El Aroma</span>
-                    <h1>El mejor café <span>para tus mejores</span> momentos</h1>
-                    <p>Descubre nuestra selección de cafés artesanales, tostados con pasión y servidos con amor. Cada taza cuenta una historia única.</p>
-                    <div class="hero-buttons">
-                        <a href="#menu" class="btn"><i class="fas fa-coffee"></i> Ver Menú</a>
-                        <a href="#nosotros" class="btn" style="background: transparent; border: 2px solid var(--secondary); color: var(--secondary);">Conócenos</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="img/banner.jpg" alt="Café premium">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="nosotros">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-images">
-                    <img src="img/blog-1.jpg" alt="Café">
-                    <img src="img/blog-2.jpg" alt="Café">
-                </div>
-                <div class="about-content">
-                    <span class="tag">Nuestra Historia</span>
-                    <h2>Café de especialidad desde 2009</h2>
-                    <p>Seleccionamos los mejores granos de fincas sostenibles de Colombia, Etiopía y Brasil para crear mezclas únicas que despiertan tus sentidos.</p>
-                    <p>Nuestro equipo de baristas certificados trabaja con pasión para ofrecerte experiencias cafés inolvidables.</p>
-                    <div class="about-features">
-                        <div class="about-feature"><i class="fas fa-leaf"></i><span>Café Orgánico</span></div>
-                        <div class="about-feature"><i class="fas fa-globe"></i><span>Finca Sostenible</span></div>
-                        <div class="about-feature"><i class="fas fa-award"></i><span>Calidad Premium</span></div>
-                        <div class="about-feature"><i class="fas fa-heart"></i><span>Hecho con Amor</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="menu" id="menu">
-        <div class="container">
-            <div class="section-title">
-                <p>Explora nuestro</p>
-                <h2>Menú Especial</h2>
-                <div class="line"></div>
-            </div>
-            <div class="menu-grid" id="menu-grid"></div>
-        </div>
-    </section>
-
-    <section class="gallery" id="galeria">
-        <div class="container">
-            <div class="section-title">
-                <p>Mira nuestro</p>
-                <h2>Espacio</h2>
-                <div class="line"></div>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="img/gallery1.jpg" alt="Cafetería">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/gallery2.jpg" alt="Café">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/gallery3.jpg" alt="Barista">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/gallery4.jpg" alt="Café">
-                </div>
-                <div class="gallery-item">
-                    <img src="img/gallery5.jpg" alt="Cappuccino">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <p>Lo que dicen nuestros</p>
-                <h2>Clientes</h2>
-                <div class="line"></div>
-            </div>
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <div class="quote"><i class="fas fa-quote-left"></i></div>
-                    <p>El mejor café de la ciudad. El ambiente es increíble y el personal siempre te hace sentir como en casa.</p>
-                    <div class="client">
-                        <img src="img/blog-1.jpg" alt="María">
-                        <div class="client-info"><h4>María García</h4><span>Arquitecta</span></div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="quote"><i class="fas fa-quote-left"></i></div>
-                    <p>Los pasteles caseros son espectaculares. Combinan perfectamente con su espresso. Definitivamente recomiendo.</p>
-                    <div class="client">
-                        <img src="img/blog-2.jpg" alt="Carlos">
-                        <div class="client-info"><h4>Carlos Mendoza</h4><span>Emprendedor</span></div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="quote"><i class="fas fa-quote-left"></i></div>
-                    <p>Desde que descubrí El Aroma, no voy a ninguna otra cafetería. Su flat white es simplemente perfecto.</p>
-                    <div class="client">
-                        <img src="img/blog-3.jpg" alt="Ana">
-                        <div class="client-info"><h4>Ana Martínez</h4><span>Diseñadora</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contacto">
-        <div class="container">
-            <div class="section-title">
-                <p>Estamos aquí para</p>
-                <h2>Contactarte</h2>
-                <div class="line"></div>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div><h4>Ubicación</h4><p>Av. Libertador 4567, Caracas<br>Venezuela</p></div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="icon"><i class="fas fa-clock"></i></div>
-                        <div><h4>Horario</h4><p>Lun - Vie: 7AM - 10PM<br>Sáb - Dom: 8AM - 11PM</p></div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="icon"><i class="fas fa-phone"></i></div>
-                        <div><h4>Teléfono</h4><p>+58 212 555 1234<br>+58 412 555 5678</p></div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="icon"><i class="fas fa-envelope"></i></div>
-                        <div><h4>Email</h4><p>hola@elaromacafe.com</p></div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <h3>Envíanos un mensaje</h3>
-                    <form id="contact-form">
-                        <div class="form-group">
-                            <input type="text" id="contact-name" placeholder="Tu nombre" required>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <span class="tag">Bienvenidos a El Aroma</span>
+                        <h1>El mejor café <span>para tus mejores</span> momentos</h1>
+                        <p>Descubre nuestra selección de cafés artesanales, tostados con pasión y servidos con amor. Cada taza cuenta una historia única.</p>
+                        <div class="hero-buttons">
+                            <a href="#menu" class="btn"><i class="fas fa-coffee"></i> Ver Menú</a>
+                            <a href="#nosotros" class="btn btn-outline">Conócenos</a>
                         </div>
-                        <div class="form-group">
-                            <input type="email" id="contact-email" placeholder="Tu correo" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Tu mensaje..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn" style="width: 100%; justify-content: center;">
-                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
-                        </button>
-                    </form>
+                    </div>
+                    <div class="hero-image">
+                        <img src="img/banner.jpg" alt="Taza de café artesanal El Aroma">
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="about" id="nosotros">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-images">
+                        <img src="img/blog-1.jpg" alt="Preparación de café de especialidad" loading="lazy">
+                        <img src="img/blog-2.jpg" alt="Granos de café recién tostados" loading="lazy">
+                    </div>
+                    <div class="about-content">
+                        <span class="tag">Nuestra Historia</span>
+                        <h2>Café de especialidad desde 2009</h2>
+                        <p>Seleccionamos los mejores granos de fincas sostenibles de Colombia, Etiopía y Brasil para crear mezclas únicas que despiertan tus sentidos.</p>
+                        <p>Nuestro equipo de baristas certificados trabaja con pasión para ofrecerte experiencias de café inolvidables.</p>
+                        <div class="about-features">
+                            <div class="about-feature"><i class="fas fa-leaf"></i><span>Café Orgánico</span></div>
+                            <div class="about-feature"><i class="fas fa-globe"></i><span>Finca Sostenible</span></div>
+                            <div class="about-feature"><i class="fas fa-award"></i><span>Calidad Premium</span></div>
+                            <div class="about-feature"><i class="fas fa-heart"></i><span>Hecho con Amor</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu" id="menu">
+            <div class="container">
+                <div class="section-title">
+                    <p>Explora nuestro</p>
+                    <h2>Menú Especial</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="menu-grid" id="menu-grid"></div>
+            </div>
+        </section>
+
+        <section class="gallery" id="galeria">
+            <div class="container">
+                <div class="section-title">
+                    <p>Mira nuestro</p>
+                    <h2>Espacio</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="img/gallery1.jpg" alt="Interior de la cafetería El Aroma" loading="lazy"></div>
+                    <div class="gallery-item"><img src="img/gallery2.jpg" alt="Café recién servido" loading="lazy"></div>
+                    <div class="gallery-item"><img src="img/gallery3.jpg" alt="Barista preparando espresso" loading="lazy"></div>
+                    <div class="gallery-item"><img src="img/gallery4.jpg" alt="Mesa con tazas de café" loading="lazy"></div>
+                    <div class="gallery-item"><img src="img/gallery5.jpg" alt="Cappuccino con arte latte" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <p>Lo que dicen nuestros</p>
+                    <h2>Clientes</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="quote"><i class="fas fa-quote-left"></i></div>
+                            <p>El mejor café de la ciudad. El ambiente es increíble y el personal siempre te hace sentir como en casa.</p>
+                        </div>
+                        <div class="client">
+                            <img src="img/blog-1.jpg" alt="María García" loading="lazy">
+                            <div class="client-info"><h4>María García</h4><span>Arquitecta</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="quote"><i class="fas fa-quote-left"></i></div>
+                            <p>Los pasteles caseros son espectaculares. Combinan perfectamente con su espresso. Definitivamente recomiendo.</p>
+                        </div>
+                        <div class="client">
+                            <img src="img/blog-2.jpg" alt="Carlos Mendoza" loading="lazy">
+                            <div class="client-info"><h4>Carlos Mendoza</h4><span>Emprendedor</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="quote"><i class="fas fa-quote-left"></i></div>
+                            <p>Desde que descubrí El Aroma, no voy a ninguna otra cafetería. Su flat white es simplemente perfecto.</p>
+                        </div>
+                        <div class="client">
+                            <img src="img/blog-3.jpg" alt="Ana Martínez" loading="lazy">
+                            <div class="client-info"><h4>Ana Martínez</h4><span>Diseñadora</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contacto">
+            <div class="container">
+                <div class="section-title">
+                    <p>Estamos aquí para</p>
+                    <h2>Contactarte</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div><h4>Ubicación</h4><p>Av. Libertador 4567, Caracas<br>Venezuela</p></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon"><i class="fas fa-clock"></i></div>
+                            <div><h4>Horario</h4><p>Lun - Vie: 7AM - 10PM<br>Sáb - Dom: 8AM - 11PM</p></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon"><i class="fas fa-phone"></i></div>
+                            <div><h4>Teléfono</h4><p>+58 212 555 1234<br>+58 412 555 5678</p></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon"><i class="fas fa-envelope"></i></div>
+                            <div><h4>Email</h4><p>hola@elaromacafe.com</p></div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Envíanos un mensaje</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <input type="text" id="contact-name" placeholder="Tu nombre" aria-label="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="contact-email" placeholder="Tu correo" aria-label="Tu correo" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="contact-message" placeholder="Tu mensaje..." aria-label="Tu mensaje" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="#" class="logo">
+                    <a href="#inicio" class="logo">
                         <i class="fas fa-mug-hot"></i>
                         <span>El Aroma</span>
                     </a>
                     <p>Tu cafetería artesanal favorita. Servimos café de especialidad desde 2009.</p>
                     <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#contacto" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#contacto" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#contacto" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 <div class="footer-links">
@@ -1173,6 +1450,7 @@
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#nosotros">Nosotros</a></li>
                         <li><a href="#menu">Menú</a></li>
+                        <li><a href="#galeria">Galería</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </div>
@@ -1202,11 +1480,11 @@
     </footer>
 
     <!-- CARRITO -->
-    <div class="cart-modal" id="cart-modal">
+    <div class="cart-modal" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="cart-content">
             <div class="cart-header">
                 <h3 id="cart-title"><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
-                <button class="cart-close" onclick="closeCart()" aria-label="Cerrar">×</button>
+                <button type="button" class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">×</button>
             </div>
             <div class="cart-items" id="cart-items"></div>
             <div class="cart-footer" id="cart-footer"></div>
@@ -1214,79 +1492,138 @@
     </div>
 
     <!-- CUENTA Y PEDIDOS -->
-    <div class="cart-modal" id="account-modal">
+    <div class="cart-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
         <div class="cart-content">
             <div class="cart-header">
-                <h3><i class="fas fa-user"></i> Mi Cuenta</h3>
-                <button class="cart-close" onclick="closeAccount()" aria-label="Cerrar">×</button>
+                <h3 id="account-title"><i class="fas fa-user"></i> Mi Cuenta</h3>
+                <button type="button" class="cart-close" onclick="closeAccount()" aria-label="Cerrar cuenta">×</button>
             </div>
             <div id="account-body"></div>
         </div>
     </div>
 
-    <!-- REGISTRO E INICIO DE SESIÓN (con correo electrónico) -->
+    <!-- REGISTRO E INICIO DE SESIÓN (con seguridad en servidor) -->
     <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <div class="auth-card">
-            <button class="cart-close" onclick="closeAuth()" aria-label="Cerrar">×</button>
+            <button type="button" class="cart-close" onclick="closeAuth()" aria-label="Cerrar ventana de acceso">×</button>
             <div class="auth-logo"><i class="fas fa-mug-hot"></i></div>
             <h3 id="auth-title">Bienvenido a El Aroma</h3>
             <p class="auth-sub" id="auth-sub">Ingresa con tu correo para hacer tus pedidos</p>
 
-            <div class="auth-tabs">
-                <button type="button" id="tab-login" class="active" onclick="switchAuth('login')">Iniciar sesión</button>
-                <button type="button" id="tab-register" onclick="switchAuth('register')">Crear cuenta</button>
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tab-login" class="active" role="tab" aria-selected="true" onclick="switchAuth('login')">Iniciar sesión</button>
+                <button type="button" id="tab-register" role="tab" aria-selected="false" onclick="switchAuth('register')">Crear cuenta</button>
             </div>
 
+            <div class="auth-alert" id="auth-alert" role="alert"></div>
+
             <form id="login-form" novalidate>
+                <div class="attempts-bar" id="attempts-bar">
+                    <span id="attempts-text">Intentos fallidos: 0 / 5</span>
+                    <div class="attempts-dots" id="attempts-dots" aria-hidden="true"></div>
+                </div>
+
                 <div class="form-group">
                     <label for="login-email">Correo electrónico</label>
-                    <div class="input-icon"><i class="fas fa-envelope"></i><input type="email" id="login-email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="cliente@elaroma.com" autocomplete="email" required>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="login-password">Contraseña</label>
-                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" class="has-toggle" placeholder="Tu contraseña" autocomplete="current-password" required>
+                        <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('login-password', this)" aria-label="Mostrar u ocultar contraseña">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="auth-error" id="login-error"></div>
-                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+
+                <div class="captcha-box" id="captcha-box">
+                    <div class="captcha-title">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Verificación de seguridad (CAPTCHA tras 5 intentos fallidos)</span>
+                    </div>
+                    <div id="captcha-svg-mode">
+                        <div class="captcha-row">
+                            <img id="captcha-img" class="captcha-img" width="210" height="58" alt="Código de verificación CAPTCHA">
+                            <button type="button" class="captcha-refresh" id="captcha-refresh-btn" onclick="loadServerCaptcha()" aria-label="Generar nuevo CAPTCHA" title="Nuevo código">
+                                <i class="fas fa-rotate-right"></i>
+                            </button>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="captcha-input">Escribe los caracteres de la imagen</label>
+                            <input type="text" id="captcha-input" autocomplete="off" spellcheck="false" maxlength="6" placeholder="Ej: A7K9P2">
+                        </div>
+                    </div>
+                    <div id="captcha-turnstile-mode" style="display: none;">
+                        <div id="turnstile-container"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="login-submit-btn"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+
+                <div class="auth-demo-hint">
+                    <strong>Cuenta demo:</strong> cliente@elaroma.com &nbsp;|&nbsp; <strong>Clave:</strong> Aroma2026!
+                </div>
                 <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="switchAuth('register'); return false;">Regístrate</a></p>
             </form>
 
             <form id="register-form" novalidate style="display: none;">
                 <div class="form-group">
                     <label for="reg-name">Nombre completo</label>
-                    <div class="input-icon"><i class="fas fa-user"></i><input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name" required>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="reg-email">Correo electrónico</label>
-                    <div class="input-icon"><i class="fas fa-envelope"></i><input type="email" id="reg-email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="reg-email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="reg-phone">Teléfono (opcional)</label>
-                    <div class="input-icon"><i class="fas fa-phone"></i><input type="tel" id="reg-phone" placeholder="+58 412 000 0000" autocomplete="tel"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="reg-phone" placeholder="+58 412 000 0000" autocomplete="tel">
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="reg-password">Contraseña</label>
-                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-password" class="has-toggle" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+                        <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Mostrar u ocultar contraseña">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="reg-password2">Confirmar contraseña</label>
-                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="reg-password2" placeholder="Repite tu contraseña" autocomplete="new-password"></div>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-password2" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+                    </div>
                 </div>
-                <div class="auth-error" id="register-error"></div>
-                <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Crear cuenta</button>
+                <button type="submit" class="btn" id="register-submit-btn"><i class="fas fa-user-plus"></i> Crear cuenta</button>
                 <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="switchAuth('login'); return false;">Inicia sesión</a></p>
             </form>
         </div>
     </div>
 
-    <div class="mobile-menu" id="mobile-menu">
-        <span class="mobile-close" onclick="closeMobileMenu()">×</span>
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú móvil">
+        <button type="button" class="mobile-close" onclick="closeMobileMenu()" aria-label="Cerrar menú">×</button>
         <a href="#inicio" onclick="closeMobileMenu()">Inicio</a>
         <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
         <a href="#menu" onclick="closeMobileMenu()">Menú</a>
         <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
         <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
-        <a href="#" onclick="closeMobileMenu(); openAccount(); return false;">Mi cuenta</a>
+        <a href="#" id="mobile-auth-link" onclick="closeMobileMenu(); openAccount(); return false;">Mi cuenta</a>
     </div>
 
     <script>
@@ -1302,34 +1639,71 @@
         ];
 
         const DELIVERY_FEE = 1.50;
+        const MAX_LOGIN_ATTEMPTS = 5;
 
-        // ---------- Almacenamiento ----------
-        function load(key, fallback) {
-            try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-        }
-        function save(key, value) {
-            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+        function loadLocal(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
         }
 
-        let cart = load('cafeCart', []);
-        let users = load('cafeUsers', {});          // clave: correo en minúsculas
-        let session = load('cafeSession', null);    // correo del usuario con sesión
+        function saveLocal(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch {
+                // Ignorar cuota de almacenamiento
+            }
+        }
+
+        let cart = loadLocal('cafeCart', []);
         let checkoutState = { mode: 'pickup', address: '', notes: '' };
         let afterLogin = null;
 
-        const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const isValidEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-        const currentUser = () => (session && users[session]) ? users[session] : null;
+        let currentUser = null;
+        let serverSecurity = {
+            failedAttempts: 0,
+            cycleAttempts: 0,
+            maxAttempts: MAX_LOGIN_ATTEMPTS,
+            remainingAttempts: MAX_LOGIN_ATTEMPTS,
+            isLocked: false,
+            lockRemainingSeconds: 0,
+            lockUntil: 0,
+            captchaRequired: false
+        };
+        let captchaMode = 'svg';
+        let turnstileSiteKey = null;
+        let turnstileToken = '';
+        let turnstileWidgetId = null;
+        let turnstileScriptLoaded = false;
+        let serverCaptchaToken = '';
+        let lockoutTimerId = null;
+        let isAuthRequestPending = false;
+        let isCheckoutPending = false;
 
-        async function hashPassword(password, salt) {
-            const text = salt + ':' + password;
-            if (window.crypto && crypto.subtle) {
-                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+        const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+        async function apiJson(url, options = {}) {
+            const res = await fetch(url, {
+                credentials: 'same-origin',
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(options.headers || {})
+                }
+            });
+            let data = {};
+            try {
+                data = await res.json();
+            } catch {
+                data = {};
             }
-            let h = 0;
-            for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
-            return 'f' + h;
+            return { ok: res.ok, status: res.status, data };
         }
 
         // ---------- Menú ----------
@@ -1346,7 +1720,7 @@
                         <p>${item.description}</p>
                         <div class="menu-card-footer">
                             <span class="price">$${item.price.toFixed(2)}</span>
-                            <button class="add-btn" onclick="addToCart(${item.id})" aria-label="Agregar ${item.name} al carrito">
+                            <button type="button" class="add-btn" onclick="addToCart(${item.id})" aria-label="Agregar ${item.name} al carrito">
                                 <i class="fas fa-plus"></i>
                             </button>
                         </div>
@@ -1358,6 +1732,7 @@
         // ---------- Carrito ----------
         function addToCart(id) {
             const item = menuItems.find(i => i.id === id);
+            if (!item) return;
             const existing = cart.find(c => c.id === id);
             if (existing) {
                 existing.quantity++;
@@ -1378,20 +1753,19 @@
 
         function updateQuantity(id, change) {
             const item = cart.find(c => c.id === id);
-            if (item) {
-                item.quantity += change;
-                if (item.quantity <= 0) {
-                    removeFromCart(id);
-                } else {
-                    saveCart();
-                    updateCartCount();
-                    renderCart();
-                }
+            if (!item) return;
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                removeFromCart(id);
+            } else {
+                saveCart();
+                updateCartCount();
+                renderCart();
             }
         }
 
         function saveCart() {
-            save('cafeCart', cart);
+            saveLocal('cafeCart', cart);
         }
 
         function updateCartCount() {
@@ -1429,20 +1803,20 @@
                 <div class="cart-item">
                     <img src="${item.image}" alt="${item.name}">
                     <div class="cart-item-info">
-                        <h4>${item.name}</h4>
+                        <h4>${escapeHTML(item.name)}</h4>
                         <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
                     </div>
                     <div class="cart-item-actions">
-                        <button onclick="updateQuantity(${item.id}, -1)" aria-label="Quitar uno">-</button>
+                        <button type="button" onclick="updateQuantity(${item.id}, -1)" aria-label="Quitar uno">-</button>
                         <span>${item.quantity}</span>
-                        <button onclick="updateQuantity(${item.id}, 1)" aria-label="Agregar uno">+</button>
+                        <button type="button" onclick="updateQuantity(${item.id}, 1)" aria-label="Agregar uno">+</button>
                     </div>
-                    <button class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Eliminar">×</button>
+                    <button type="button" class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Eliminar ${escapeHTML(item.name)}">×</button>
                 </div>
             `).join('');
 
             const t = cartTotals();
-            const user = currentUser();
+            const user = currentUser;
             cartFooter.innerHTML = `
                 <p class="delivery-title">¿Cómo quieres recibirlo?</p>
                 <div class="delivery-options">
@@ -1457,10 +1831,10 @@
                 </div>
                 ${checkoutState.mode === 'delivery' ? `
                 <div class="form-group">
-                    <input type="text" id="checkout-address" placeholder="Dirección de entrega" value="${escapeHTML(checkoutState.address)}" oninput="checkoutState.address = this.value">
+                    <input type="text" id="checkout-address" placeholder="Dirección de entrega" aria-label="Dirección de entrega" value="${escapeHTML(checkoutState.address)}" oninput="checkoutState.address = this.value">
                 </div>` : ''}
                 <div class="form-group">
-                    <textarea id="checkout-notes" placeholder="Notas para el barista (opcional)" oninput="checkoutState.notes = this.value">${escapeHTML(checkoutState.notes)}</textarea>
+                    <textarea id="checkout-notes" placeholder="Notas para el barista (opcional)" aria-label="Notas para el barista" oninput="checkoutState.notes = this.value">${escapeHTML(checkoutState.notes)}</textarea>
                 </div>
                 ${user ? '' : '<div class="cart-login-hint"><i class="fas fa-info-circle"></i> Inicia sesión o crea tu cuenta con tu correo para finalizar el pedido.</div>'}
                 <div class="subtotal"><span>Subtotal</span><span>$${t.subtotal.toFixed(2)}</span></div>
@@ -1470,8 +1844,8 @@
                     <span>$${t.total.toFixed(2)}</span>
                 </div>
                 <div class="auth-error" id="checkout-error"></div>
-                <button class="checkout-btn" onclick="checkout()">
-                    <i class="fas ${user ? 'fa-check' : 'fa-sign-in-alt'}"></i> ${user ? 'Finalizar Pedido' : 'Iniciar sesión y pedir'}
+                <button type="button" class="checkout-btn" id="checkout-btn" onclick="checkout()" ${isCheckoutPending ? 'disabled' : ''}>
+                    <i class="fas ${user ? 'fa-check' : 'fa-sign-in-alt'}"></i> ${isCheckoutPending ? 'Procesando pedido...' : (user ? 'Finalizar Pedido' : 'Iniciar sesión y pedir')}
                 </button>
                 <p style="font-size: 11px; color: #888; text-align: center; margin-top: 8px;">Pagas al recoger o al recibir tu pedido.</p>
             `;
@@ -1482,65 +1856,369 @@
             renderCart();
         }
 
-        function checkout() {
-            const user = currentUser();
-            if (!user) {
+        async function checkout() {
+            if (isCheckoutPending) return;
+            if (!currentUser) {
                 openAuth('login', 'Inicia sesión para finalizar tu pedido', () => openCart());
                 return;
             }
+
+            const errBox = document.getElementById('checkout-error');
             if (checkoutState.mode === 'delivery' && checkoutState.address.trim().length < 6) {
-                document.getElementById('checkout-error').textContent = 'Escribe la dirección de entrega.';
+                errBox.textContent = 'Escribe la dirección de entrega (mínimo 6 caracteres).';
                 return;
             }
 
-            const t = cartTotals();
-            const order = {
-                id: String(Date.now()).slice(-6),
-                date: new Date().toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }),
-                items: cart.map(i => ({ name: i.name, quantity: i.quantity, price: i.price })),
-                mode: checkoutState.mode,
-                address: checkoutState.mode === 'delivery' ? checkoutState.address.trim() : '',
-                notes: checkoutState.notes.trim(),
-                subtotal: t.subtotal,
-                delivery: t.delivery,
-                total: t.total,
-                status: 'En preparación'
-            };
-            user.orders = user.orders || [];
-            user.orders.push(order);
-            save('cafeUsers', users);
+            isCheckoutPending = true;
+            renderCart();
 
-            cart = [];
-            checkoutState.notes = '';
-            saveCart();
-            updateCartCount();
+            try {
+                const { ok, status, data } = await apiJson('/api/auth/orders', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        items: cart.map(i => ({ id: i.id, quantity: i.quantity })),
+                        mode: checkoutState.mode,
+                        address: checkoutState.mode === 'delivery' ? checkoutState.address.trim() : '',
+                        notes: checkoutState.notes.trim()
+                    })
+                });
 
-            document.getElementById('cart-title').innerHTML = '<i class="fas fa-check-circle"></i> Pedido confirmado';
-            document.getElementById('cart-items').innerHTML = `
-                <div class="order-success">
-                    <div class="check"><i class="fas fa-mug-hot"></i></div>
-                    <h4>¡Gracias, ${escapeHTML(user.name.split(' ')[0])}!</h4>
-                    <p>Tu pedido <strong>#${order.id}</strong> fue recibido.</p>
-                    <p>Total: <strong>$${order.total.toFixed(2)}</strong></p>
-                    <p>${order.mode === 'delivery' ? 'Lo llevaremos a tu dirección muy pronto.' : 'Pasa a recogerlo en unos 15 minutos.'}</p>
-                </div>`;
-            document.getElementById('cart-footer').innerHTML = `
-                <button class="checkout-btn" onclick="closeCart(); openAccount();"><i class="fas fa-receipt"></i> Ver mis pedidos</button>`;
-            showNotification('¡Pedido realizado con éxito!');
+                isCheckoutPending = false;
+
+                if (status === 401) {
+                    currentUser = null;
+                    updateUserButton();
+                    openAuth('login', 'Tu sesión expiró. Inicia sesión para finalizar tu pedido.', () => openCart());
+                    return;
+                }
+
+                if (!ok) {
+                    renderCart();
+                    const errEl = document.getElementById('checkout-error');
+                    if (errEl) errEl.textContent = data.error || 'No se pudo procesar el pedido.';
+                    return;
+                }
+
+                const order = data.order;
+                cart = [];
+                checkoutState.notes = '';
+                saveCart();
+                updateCartCount();
+
+                document.getElementById('cart-title').innerHTML = '<i class="fas fa-check-circle"></i> Pedido confirmado';
+                document.getElementById('cart-items').innerHTML = `
+                    <div class="order-success">
+                        <div class="check"><i class="fas fa-mug-hot"></i></div>
+                        <h4>¡Gracias, ${escapeHTML(currentUser.name.split(' ')[0])}!</h4>
+                        <p>Tu pedido <strong>#${escapeHTML(order.id)}</strong> fue recibido.</p>
+                        <p>Total: <strong>$${Number(order.total).toFixed(2)}</strong></p>
+                        <p>${order.mode === 'delivery' ? 'Lo llevaremos a tu dirección muy pronto.' : 'Pasa a recogerlo en unos 15 minutos.'}</p>
+                    </div>`;
+                document.getElementById('cart-footer').innerHTML = `
+                    <button type="button" class="checkout-btn" onclick="closeCart(); openAccount();"><i class="fas fa-receipt"></i> Ver mis pedidos</button>`;
+                showNotification('¡Pedido realizado con éxito!');
+            } catch {
+                isCheckoutPending = false;
+                renderCart();
+                const errEl = document.getElementById('checkout-error');
+                if (errEl) errEl.textContent = 'No se pudo conectar con el servidor para confirmar tu pedido.';
+            }
         }
 
-        // ---------- Registro e inicio de sesión ----------
-        function openAuth(tab, subtitle, callback) {
+        // ---------- Seguridad de Login en Servidor (Intentos, Bloqueo Temporal y CAPTCHA) ----------
+        function updateUserButton() {
+            const btn = document.getElementById('user-btn');
+            const label = document.getElementById('user-name');
+            const mobileLink = document.getElementById('mobile-auth-link');
+
+            if (currentUser) {
+                const firstName = currentUser.name.trim().split(/\s+/)[0];
+                btn.classList.add('logged-in');
+                btn.setAttribute('aria-label', `Mi cuenta (${currentUser.name})`);
+                label.textContent = firstName;
+                mobileLink.textContent = `Mi cuenta (${firstName})`;
+            } else {
+                btn.classList.remove('logged-in');
+                btn.setAttribute('aria-label', 'Iniciar sesión');
+                label.textContent = 'Ingresar';
+                mobileLink.textContent = 'Iniciar sesión';
+            }
+        }
+
+        function showAuthAlert(type, message) {
+            const alertBox = document.getElementById('auth-alert');
+            if (!message) {
+                alertBox.className = 'auth-alert';
+                alertBox.innerHTML = '';
+                return;
+            }
+            const iconMap = {
+                error: 'fa-circle-exclamation',
+                warning: 'fa-clock',
+                success: 'fa-circle-check'
+            };
+            const icon = document.createElement('i');
+            icon.className = `fas ${iconMap[type] || 'fa-circle-info'}`;
+            icon.style.marginTop = '2px';
+
+            const text = document.createElement('span');
+            text.textContent = message;
+
+            alertBox.className = `auth-alert visible ${type}`;
+            alertBox.innerHTML = '';
+            alertBox.appendChild(icon);
+            alertBox.appendChild(text);
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function applyServerSecurity(sec) {
+            if (!sec) return;
+            const lockRemainingMs = sec.isLocked && sec.lockRemainingSeconds > 0
+                ? sec.lockRemainingSeconds * 1000
+                : 0;
+            serverSecurity = {
+                failedAttempts: Number(sec.failedAttempts) || 0,
+                cycleAttempts: Number(sec.cycleAttempts) || 0,
+                maxAttempts: Number(sec.maxAttempts) || MAX_LOGIN_ATTEMPTS,
+                remainingAttempts: Number(sec.remainingAttempts) ?? MAX_LOGIN_ATTEMPTS,
+                isLocked: Boolean(sec.isLocked && lockRemainingMs > 0),
+                lockRemainingSeconds: Number(sec.lockRemainingSeconds) || 0,
+                lockUntil: lockRemainingMs > 0 ? Date.now() + lockRemainingMs : 0,
+                captchaRequired: Boolean(sec.captchaRequired)
+            };
+        }
+
+        function ensureTurnstileWidget() {
+            const svgWrap = document.getElementById('captcha-svg-mode');
+            const tsWrap = document.getElementById('captcha-turnstile-mode');
+            svgWrap.style.display = 'none';
+            tsWrap.style.display = 'block';
+            turnstileToken = '';
+
+            const renderWidget = () => {
+                if (!window.turnstile || !turnstileSiteKey) return;
+                const container = document.getElementById('turnstile-container');
+                if (turnstileWidgetId !== null) {
+                    window.turnstile.reset(turnstileWidgetId);
+                    return;
+                }
+                container.innerHTML = '';
+                turnstileWidgetId = window.turnstile.render(container, {
+                    sitekey: turnstileSiteKey,
+                    theme: 'light',
+                    callback: (token) => { turnstileToken = token; },
+                    'expired-callback': () => { turnstileToken = ''; },
+                    'error-callback': () => { turnstileToken = ''; }
+                });
+            };
+
+            if (window.turnstile) {
+                renderWidget();
+                return;
+            }
+            if (!turnstileScriptLoaded) {
+                turnstileScriptLoaded = true;
+                const script = document.createElement('script');
+                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                script.async = true;
+                script.defer = true;
+                script.onload = renderWidget;
+                document.head.appendChild(script);
+            }
+        }
+
+        async function loadServerCaptcha() {
+            if (captchaMode === 'turnstile' && turnstileSiteKey) {
+                ensureTurnstileWidget();
+                return;
+            }
+
+            const svgWrap = document.getElementById('captcha-svg-mode');
+            const tsWrap = document.getElementById('captcha-turnstile-mode');
+            svgWrap.style.display = 'block';
+            tsWrap.style.display = 'none';
+
+            try {
+                const { ok, data } = await apiJson('/api/auth/captcha', { method: 'GET' });
+                if (!ok) {
+                    showAuthAlert('error', data.error || 'No se pudo cargar el CAPTCHA.');
+                    return;
+                }
+                if (data.mode === 'turnstile' && data.siteKey) {
+                    captchaMode = 'turnstile';
+                    turnstileSiteKey = data.siteKey;
+                    ensureTurnstileWidget();
+                    return;
+                }
+                serverCaptchaToken = data.captchaToken || '';
+                const img = document.getElementById('captcha-img');
+                if (img && data.svg) {
+                    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data.svg);
+                }
+                const captchaInput = document.getElementById('captcha-input');
+                if (captchaInput) captchaInput.value = '';
+            } catch {
+                showAuthAlert('error', 'No se pudo conectar con el servidor para cargar el CAPTCHA.');
+            }
+        }
+
+        function setLoginFormDisabled(disabled) {
+            const ids = ['login-email', 'login-password', 'captcha-input', 'captcha-refresh-btn', 'login-submit-btn'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = disabled;
+            });
+        }
+
+        function renderAttemptsBar(state) {
+            const bar = document.getElementById('attempts-bar');
+            const text = document.getElementById('attempts-text');
+            const dots = document.getElementById('attempts-dots');
+
+            if (state.failedAttempts <= 0) {
+                bar.classList.remove('visible');
+                return;
+            }
+
+            bar.classList.add('visible');
+            const max = state.maxAttempts || MAX_LOGIN_ATTEMPTS;
+            const cycleCount = state.cycleAttempts || (state.failedAttempts % max === 0 ? max : state.failedAttempts % max);
+
+            text.textContent = state.captchaRequired
+                ? `Intentos fallidos: ${state.failedAttempts} (CAPTCHA activo)`
+                : `Intentos fallidos: ${cycleCount} / ${max}`;
+
+            dots.innerHTML = '';
+            for (let i = 0; i < max; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'attempts-dot' + (i < cycleCount ? ' used' : '');
+                dots.appendChild(dot);
+            }
+        }
+
+        async function syncLoginSecurityUI(preserveAlert = false, forceNewCaptcha = false) {
+            const state = serverSecurity;
+            const now = Date.now();
+            const isLocked = state.lockUntil > now;
+            const captchaBox = document.getElementById('captcha-box');
+            const captchaInput = document.getElementById('captcha-input');
+            const submitBtn = document.getElementById('login-submit-btn');
+
+            renderAttemptsBar(state);
+
+            if (lockoutTimerId) {
+                clearInterval(lockoutTimerId);
+                lockoutTimerId = null;
+            }
+
+            if (isLocked) {
+                setLoginFormDisabled(true);
+                captchaBox.classList.remove('visible');
+                captchaInput.required = false;
+
+                const updateCountdown = async () => {
+                    const remainingMs = serverSecurity.lockUntil - Date.now();
+                    if (remainingMs <= 0) {
+                        clearInterval(lockoutTimerId);
+                        lockoutTimerId = null;
+                        serverSecurity.lockUntil = 0;
+                        serverSecurity.isLocked = false;
+                        await fetchAuthStatus(document.getElementById('login-email').value.trim());
+                        setLoginFormDisabled(false);
+                        submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar';
+                        if (serverSecurity.captchaRequired) {
+                            captchaBox.classList.add('visible');
+                            captchaInput.required = captchaMode === 'svg';
+                            await loadServerCaptcha();
+                            showAuthAlert('warning', 'Bloqueo finalizado. Por seguridad, completa el CAPTCHA para iniciar sesión.');
+                        } else {
+                            showAuthAlert('', '');
+                        }
+                        return;
+                    }
+                    const secs = Math.ceil(remainingMs / 1000);
+                    submitBtn.innerHTML = `<i class="fas fa-lock"></i> Bloqueado (${secs}s)`;
+                    showAuthAlert('warning', `Demasiados intentos fallidos (${serverSecurity.maxAttempts}). Acceso bloqueado temporalmente: espera ${secs}s. Al terminar deberás completar un CAPTCHA.`);
+                };
+
+                updateCountdown();
+                lockoutTimerId = setInterval(updateCountdown, 500);
+            } else {
+                setLoginFormDisabled(isAuthRequestPending);
+                submitBtn.innerHTML = isAuthRequestPending
+                    ? '<i class="fas fa-spinner fa-spin"></i> Verificando...'
+                    : '<i class="fas fa-sign-in-alt"></i> Entrar';
+
+                if (state.captchaRequired) {
+                    const wasVisible = captchaBox.classList.contains('visible');
+                    captchaBox.classList.add('visible');
+                    captchaInput.required = captchaMode === 'svg';
+                    if (forceNewCaptcha || !wasVisible || (captchaMode === 'svg' && !serverCaptchaToken)) {
+                        await loadServerCaptcha();
+                    }
+                    if (!preserveAlert) {
+                        showAuthAlert('warning', 'Se alcanzó el límite de 5 intentos fallidos. Completa el CAPTCHA para continuar.');
+                    }
+                } else {
+                    captchaBox.classList.remove('visible');
+                    captchaInput.required = false;
+                    if (!preserveAlert) {
+                        showAuthAlert('', '');
+                    }
+                }
+            }
+        }
+
+        async function fetchAuthStatus(email = '') {
+            try {
+                const query = email ? `?email=${encodeURIComponent(email)}` : '';
+                const { ok, data } = await apiJson(`/api/auth/status${query}`, { method: 'GET' });
+                if (!ok) return false;
+                currentUser = data.authenticated ? data.user : null;
+                captchaMode = data.captchaMode || 'svg';
+                turnstileSiteKey = data.turnstileSiteKey || null;
+                applyServerSecurity(data.security);
+                updateUserButton();
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        async function openAuth(tab, subtitle, callback) {
             afterLogin = callback || null;
             document.getElementById('auth-sub').textContent = subtitle || 'Ingresa con tu correo para hacer tus pedidos';
-            switchAuth(tab || 'login');
             closeCart();
             document.getElementById('auth-modal').classList.add('active');
-            setTimeout(() => document.getElementById(tab === 'register' ? 'reg-name' : 'login-email').focus(), 50);
+
+            const reachable = await fetchAuthStatus(document.getElementById('login-email').value.trim());
+            switchAuth(tab || 'login');
+            if (!reachable) {
+                showAuthAlert('warning', 'El backend (/api/auth) no está disponible en este entorno. Ejecuta con Vercel o pruébalo en la URL desplegada.');
+            }
+            setTimeout(() => {
+                const target = document.getElementById(tab === 'register' ? 'reg-name' : 'login-email');
+                if (target && !target.disabled) target.focus();
+            }, 50);
         }
 
         function closeAuth() {
             document.getElementById('auth-modal').classList.remove('active');
+            if (lockoutTimerId) {
+                clearInterval(lockoutTimerId);
+                lockoutTimerId = null;
+            }
         }
 
         function switchAuth(tab) {
@@ -1548,11 +2226,21 @@
             document.getElementById('login-form').style.display = isRegister ? 'none' : 'block';
             document.getElementById('register-form').style.display = isRegister ? 'block' : 'none';
             document.getElementById('tab-login').classList.toggle('active', !isRegister);
+            document.getElementById('tab-login').setAttribute('aria-selected', String(!isRegister));
             document.getElementById('tab-register').classList.toggle('active', isRegister);
-            document.getElementById('login-error').textContent = '';
-            document.getElementById('register-error').textContent = '';
-            if (isRegister && !document.getElementById('reg-email').value) {
-                document.getElementById('reg-email').value = document.getElementById('login-email').value;
+            document.getElementById('tab-register').setAttribute('aria-selected', String(isRegister));
+
+            if (isRegister) {
+                if (lockoutTimerId) {
+                    clearInterval(lockoutTimerId);
+                    lockoutTimerId = null;
+                }
+                showAuthAlert('', '');
+                if (!document.getElementById('reg-email').value) {
+                    document.getElementById('reg-email').value = document.getElementById('login-email').value;
+                }
+            } else {
+                syncLoginSecurityUI();
             }
         }
 
@@ -1560,85 +2248,198 @@
             updateUserButton();
             closeAuth();
             showNotification(message);
-            if (afterLogin) { const cb = afterLogin; afterLogin = null; cb(); }
+            if (afterLogin) {
+                const cb = afterLogin;
+                afterLogin = null;
+                cb();
+            }
         }
-
-        document.getElementById('register-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const error = document.getElementById('register-error');
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const phone = document.getElementById('reg-phone').value.trim();
-            const pass = document.getElementById('reg-password').value;
-            const pass2 = document.getElementById('reg-password2').value;
-
-            if (name.length < 2) { error.textContent = 'Escribe tu nombre.'; return; }
-            if (!isValidEmail(email)) { error.textContent = 'Escribe un correo electrónico válido.'; return; }
-            if (users[email]) { error.textContent = 'Ya existe una cuenta con ese correo. Inicia sesión.'; return; }
-            if (pass.length < 8) { error.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
-            if (pass !== pass2) { error.textContent = 'Las contraseñas no coinciden.'; return; }
-
-            const salt = Math.random().toString(36).slice(2, 10);
-            users[email] = { name, email, phone, salt, hash: await hashPassword(pass, salt), orders: [], createdAt: new Date().toISOString() };
-            session = email;
-            save('cafeUsers', users);
-            save('cafeSession', session);
-            e.target.reset();
-            finishLogin(`¡Bienvenido, ${name.split(' ')[0]}! Tu cuenta está lista.`);
-        });
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const error = document.getElementById('login-error');
+            if (isAuthRequestPending) return;
+
+            if (serverSecurity.lockUntil > Date.now()) {
+                syncLoginSecurityUI();
+                return;
+            }
+
             const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const pass = document.getElementById('login-password').value;
+            const password = document.getElementById('login-password').value;
 
-            if (!isValidEmail(email)) { error.textContent = 'Escribe el correo con el que te registraste.'; return; }
-            const user = users[email];
-            if (!user || user.hash !== await hashPassword(pass, user.salt)) { error.textContent = 'Correo o contraseña incorrectos.'; return; }
+            if (!isValidEmail(email)) {
+                showAuthAlert('error', 'Escribe un correo electrónico válido.');
+                return;
+            }
+            if (!password) {
+                showAuthAlert('error', 'Ingresa tu contraseña.');
+                return;
+            }
 
-            session = email;
-            save('cafeSession', session);
-            e.target.reset();
-            finishLogin(`Hola de nuevo, ${user.name.split(' ')[0]}`);
+            const payload = { email, password };
+            if (serverSecurity.captchaRequired) {
+                if (captchaMode === 'turnstile') {
+                    if (!turnstileToken) {
+                        showAuthAlert('error', 'Completa la verificación de Cloudflare Turnstile.');
+                        return;
+                    }
+                    payload.turnstileToken = turnstileToken;
+                } else {
+                    const enteredCaptcha = document.getElementById('captcha-input').value.trim();
+                    if (!enteredCaptcha) {
+                        showAuthAlert('error', 'Debes ingresar el código CAPTCHA antes de continuar.');
+                        return;
+                    }
+                    payload.captchaToken = serverCaptchaToken;
+                    payload.captchaAnswer = enteredCaptcha;
+                }
+            }
+
+            isAuthRequestPending = true;
+            syncLoginSecurityUI(true);
+
+            try {
+                const { ok, data } = await apiJson('/api/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                if (data.captchaMode) captchaMode = data.captchaMode;
+                if (data.security) applyServerSecurity(data.security);
+
+                if (!ok) {
+                    isAuthRequestPending = false;
+                    if (data.code !== 'CAPTCHA_FAILED') {
+                        document.getElementById('login-password').value = '';
+                    }
+                    const needsRefresh = serverSecurity.captchaRequired && !serverSecurity.isLocked;
+                    showAuthAlert(serverSecurity.isLocked ? 'warning' : 'error', data.error || 'No se pudo iniciar sesión.');
+                    await syncLoginSecurityUI(true, needsRefresh);
+                    return;
+                }
+
+                isAuthRequestPending = false;
+                serverCaptchaToken = '';
+                turnstileToken = '';
+                currentUser = data.user;
+                e.target.reset();
+                finishLogin(`Hola de nuevo, ${currentUser.name.split(' ')[0]}`);
+            } catch {
+                isAuthRequestPending = false;
+                showAuthAlert('error', 'No se pudo conectar con /api/auth/login.');
+                syncLoginSecurityUI(true);
+            }
         });
 
-        function updateUserButton() {
-            const user = currentUser();
-            document.getElementById('user-name').textContent = user ? user.name.split(' ')[0] : 'Ingresar';
-        }
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (isAuthRequestPending) return;
 
-        function logout() {
-            session = null;
-            save('cafeSession', null);
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const password2 = document.getElementById('reg-password2').value;
+
+            if (name.length < 2) { showAuthAlert('error', 'Escribe tu nombre completo.'); return; }
+            if (!isValidEmail(email)) { showAuthAlert('error', 'Escribe un correo electrónico válido.'); return; }
+            if (password.length < 8) { showAuthAlert('error', 'La contraseña debe tener al menos 8 caracteres.'); return; }
+            if (password !== password2) { showAuthAlert('error', 'Las contraseñas no coinciden.'); return; }
+
+            const submitBtn = document.getElementById('register-submit-btn');
+            isAuthRequestPending = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creando cuenta...';
+
+            try {
+                const { ok, data } = await apiJson('/api/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+
+                isAuthRequestPending = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Crear cuenta';
+
+                if (!ok) {
+                    showAuthAlert('error', data.error || 'No se pudo crear la cuenta.');
+                    return;
+                }
+
+                if (data.security) applyServerSecurity(data.security);
+                currentUser = data.user;
+                e.target.reset();
+                finishLogin(`¡Bienvenido, ${currentUser.name.split(' ')[0]}! Tu cuenta está lista.`);
+            } catch {
+                isAuthRequestPending = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Crear cuenta';
+                showAuthAlert('error', 'No se pudo conectar con /api/auth/register.');
+            }
+        });
+
+        async function logout() {
+            try {
+                await apiJson('/api/auth/logout', { method: 'POST' });
+            } catch {
+                // Continuar limpiando estado visual
+            }
+            currentUser = null;
             updateUserButton();
             closeAccount();
-            showNotification('Cerraste sesión');
+            showNotification('Cerraste sesión correctamente.');
         }
 
         // ---------- Mi cuenta y pedidos ----------
-        function openAccount() {
-            const user = currentUser();
-            if (!user) { openAuth('login'); return; }
-            const orders = (user.orders || []).slice().reverse();
-            document.getElementById('account-body').innerHTML = `
+        async function openAccount() {
+            if (!currentUser) {
+                await fetchAuthStatus();
+            }
+            if (!currentUser) {
+                openAuth('login');
+                return;
+            }
+
+            const body = document.getElementById('account-body');
+            body.innerHTML = `
                 <div class="account-head">
-                    <div class="account-avatar">${escapeHTML(user.name.charAt(0).toUpperCase())}</div>
-                    <div><h4>${escapeHTML(user.name)}</h4><p>${escapeHTML(user.email)}${user.phone ? ' · ' + escapeHTML(user.phone) : ''}</p></div>
+                    <div class="account-avatar">${escapeHTML(currentUser.name.charAt(0).toUpperCase())}</div>
+                    <div><h4>${escapeHTML(currentUser.name)}</h4><p>${escapeHTML(currentUser.email)}${currentUser.phone ? ' · ' + escapeHTML(currentUser.phone) : ''}</p></div>
                 </div>
                 <p class="orders-title">Mis pedidos</p>
-                ${orders.length ? orders.map(o => `
-                    <div class="order-card">
-                        <div class="order-top"><h5>Pedido #${escapeHTML(o.id)}</h5><span class="status">${escapeHTML(o.status)}</span></div>
-                        <p class="meta">${escapeHTML(o.date)} · ${o.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}</p>
-                        <ul>${o.items.map(i => `<li>${i.quantity} × ${escapeHTML(i.name)}</li>`).join('')}</ul>
-                        <div class="order-total"><span>Total</span><span>$${o.total.toFixed(2)}</span></div>
-                    </div>`).join('') : `
-                    <div class="cart-empty"><i class="fas fa-receipt"></i><p>Aún no tienes pedidos</p>
-                    <a href="#menu" class="btn" style="margin-top: 15px;" onclick="closeAccount()"><i class="fas fa-coffee"></i> Ver Menú</a></div>`}
-                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+                <div id="account-orders-list" class="cart-empty"><i class="fas fa-spinner fa-spin"></i><p>Cargando tus pedidos...</p></div>
+                <button type="button" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
             `;
             document.getElementById('account-modal').classList.add('active');
+
+            try {
+                const { ok, data } = await apiJson('/api/auth/orders', { method: 'GET' });
+                const list = document.getElementById('account-orders-list');
+                if (!list) return;
+                const orders = ok && Array.isArray(data.orders) ? data.orders.slice().reverse() : [];
+                if (orders.length) {
+                    list.className = '';
+                    list.innerHTML = orders.map(o => `
+                        <div class="order-card">
+                            <div class="order-top"><h5>Pedido #${escapeHTML(o.id)}</h5><span class="status">${escapeHTML(o.status)}</span></div>
+                            <p class="meta">${escapeHTML(o.date)} · ${o.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}</p>
+                            <ul>${o.items.map(i => `<li>${i.quantity} × ${escapeHTML(i.name)}</li>`).join('')}</ul>
+                            <div class="order-total"><span>Total</span><span>$${Number(o.total).toFixed(2)}</span></div>
+                        </div>`).join('');
+                } else {
+                    list.className = 'cart-empty';
+                    list.innerHTML = `
+                        <i class="fas fa-receipt"></i>
+                        <p>Aún no tienes pedidos</p>
+                        <a href="#menu" class="btn" style="margin-top: 15px;" onclick="closeAccount()"><i class="fas fa-coffee"></i> Ver Menú</a>`;
+                }
+            } catch {
+                const list = document.getElementById('account-orders-list');
+                if (list) {
+                    list.className = 'cart-empty';
+                    list.innerHTML = '<i class="fas fa-receipt"></i><p>No se pudieron cargar los pedidos.</p>';
+                }
+            }
         }
 
         function closeAccount() {
@@ -1667,7 +2468,10 @@
         document.getElementById('contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('contact-email').value.trim();
-            if (!isValidEmail(email)) { showNotification('Escribe un correo válido.'); return; }
+            if (!isValidEmail(email)) {
+                showNotification('Escribe un correo electrónico válido.');
+                return;
+            }
             showNotification('¡Mensaje enviado! Te responderemos pronto.');
             e.target.reset();
         });
@@ -1685,12 +2489,17 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') { closeAuth(); closeCart(); closeAccount(); closeMobileMenu(); }
+            if (e.key === 'Escape') {
+                closeAuth();
+                closeCart();
+                closeAccount();
+                closeMobileMenu();
+            }
         });
 
         renderMenu();
         updateCartCount();
-        updateUserButton();
+        fetchAuthStatus();
     </script>
 </body>
 </html>
