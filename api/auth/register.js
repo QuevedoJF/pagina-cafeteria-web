@@ -1,16 +1,34 @@
 import { metric } from '@vercel/functions';
+import { handleApiError, logAuditEvent } from '../../lib/audit.js';
+import { attachRateLimitHeaders, checkRateLimit } from '../../lib/ratelimit.js';
 import {
     buildSessionCookie,
     clearLoginSecurityState,
     createSessionToken,
     formatPublicSecurity,
     getClientIp,
+    getSessionFromRequest,
     jsonNoStore
 } from '../../lib/security.js';
 import { createUser } from '../../lib/users.js';
+import { validateRegisterPayload } from '../../lib/validation.js';
 
 export async function POST(request) {
     const startedAt = performance.now();
+    const existingSession = getSessionFromRequest(request);
+
+    const rl = await checkRateLimit(request, { route: 'auth.register', user: existingSession });
+    if (!rl.allowed) {
+        await logAuditEvent({
+            eventType: 'rate_limit_exceeded',
+            severity: 'security',
+            request,
+            user: existingSession,
+            route: '/api/auth/register',
+            notifyEmail: true
+        });
+        return rl.response;
+    }
 
     try {
         let body;
@@ -18,35 +36,29 @@ export async function POST(request) {
             body = await request.json();
         } catch {
             metric('auth.register', 1, { outcome: 'bad_request' });
-            return jsonNoStore({ error: 'Cuerpo JSON inválido.' }, { status: 400 });
+            return attachRateLimitHeaders(
+                jsonNoStore({ error: 'Solicitud inválida.' }, { status: 400 }),
+                rl.headers
+            );
         }
 
-        const name = String(body?.name || '').trim();
-        const email = String(body?.email || '').trim().toLowerCase();
-        const phone = String(body?.phone || '').trim();
-        const password = String(body?.password || '');
-
-        if (name.length < 2) {
+        const validated = validateRegisterPayload(body);
+        if (!validated.ok) {
             metric('auth.register', 1, { outcome: 'validation_error' });
-            return jsonNoStore({ error: 'Escribe tu nombre completo (mínimo 2 caracteres).' }, { status: 400 });
-        }
-        if (name.length > 80) {
-            metric('auth.register', 1, { outcome: 'validation_error' });
-            return jsonNoStore({ error: 'El nombre es demasiado largo (máximo 80 caracteres).' }, { status: 400 });
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-            metric('auth.register', 1, { outcome: 'validation_error' });
-            return jsonNoStore({ error: 'Ingresa un correo electrónico válido.' }, { status: 400 });
-        }
-        if (password.length < 8) {
-            metric('auth.register', 1, { outcome: 'validation_error' });
-            return jsonNoStore({ error: 'La contraseña debe tener al menos 8 caracteres.' }, { status: 400 });
+            return attachRateLimitHeaders(
+                jsonNoStore({ error: validated.error }, { status: 400 }),
+                rl.headers
+            );
         }
 
+        const { name, email, phone, password } = validated.data;
         const result = await createUser({ name, email, phone, password });
         if (!result.ok) {
             metric('auth.register', 1, { outcome: 'duplicate_email' });
-            return jsonNoStore({ error: result.error }, { status: 409 });
+            return attachRateLimitHeaders(
+                jsonNoStore({ error: result.error }, { status: 409 }),
+                rl.headers
+            );
         }
 
         const ip = getClientIp(request);
@@ -54,21 +66,37 @@ export async function POST(request) {
 
         const token = createSessionToken(result.user);
         metric('auth.register', 1, { outcome: 'success' });
-        return jsonNoStore(
-            {
-                authenticated: true,
-                user: result.user,
-                security: formatPublicSecurity({ failedAttempts: 0, lockUntil: 0, captchaRequired: false })
-            },
-            {
-                status: 201,
-                headers: { 'Set-Cookie': buildSessionCookie(token, request) }
-            }
+        await logAuditEvent({
+            eventType: 'user_registered',
+            severity: 'info',
+            request,
+            user: result.user,
+            route: '/api/auth/register'
+        });
+
+        return attachRateLimitHeaders(
+            jsonNoStore(
+                {
+                    authenticated: true,
+                    user: result.user,
+                    security: formatPublicSecurity({ failedAttempts: 0, lockUntil: 0, captchaRequired: false })
+                },
+                {
+                    status: 201,
+                    headers: { 'Set-Cookie': buildSessionCookie(token, request) }
+                }
+            ),
+            rl.headers
         );
     } catch (error) {
-        console.error('[api/auth/register] Error:', error);
         metric('auth.register', 1, { outcome: 'error' });
-        return jsonNoStore({ error: 'Error interno al crear la cuenta.' }, { status: 500 });
+        return handleApiError({
+            route: '/api/auth/register',
+            error,
+            request,
+            user: existingSession,
+            publicMessage: 'No se pudo crear la cuenta en este momento. Inténtalo de nuevo.'
+        });
     } finally {
         metric('auth.register.duration_ms', performance.now() - startedAt);
     }

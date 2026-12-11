@@ -10,6 +10,7 @@
     "test": "node --test tests/auth.test.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/functions": "^3.10.0"
   }
 }

@@ -17,6 +17,23 @@
             --accent: #D4A574;
             --cream: #F5EBE0;
             --light: #FDFBF7;
+            --surface: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-subtle: #EEEEEE;
+            --danger: #9B1C1C;
+            --danger-bg: #FDECEA;
+            --warning: #8A4B08;
+            --warning-bg: #FEF6E4;
+            --success: #1B6535;
+            --success-bg: #EAF7EE;
+            --radius-sm: 10px;
+            --radius-md: 15px;
+            --radius-lg: 25px;
+            --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.08);
+            --shadow-modal: 0 25px 60px rgba(0, 0, 0, 0.24);
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -56,6 +73,45 @@
         }
 
         .btn:hover { background: var(--primary); }
+
+        .btn:active:not(:disabled) { transform: scale(0.98); }
+
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .skeleton-card {
+            height: 88px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, var(--cream) 25%, #fff8f0 50%, var(--cream) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .contact-status {
+            display: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .contact-status.visible { display: block; }
+        .contact-status.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #f8b4b4; }
+        .contact-status.success { background: var(--success-bg); color: var(--success); border: 1px solid #a7dfb9; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
 
         .btn-outline {
             background: transparent;
@@ -695,6 +751,33 @@
 
         .cart-items { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
 
+        .cart-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+
+        .clear-cart-btn {
+            background: none;
+            border: none;
+            color: #c0392b;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .clear-cart-btn:hover { background: #fdecea; }
+
         .cart-item {
             display: flex;
             gap: 12px;
@@ -710,7 +793,9 @@
 
         .cart-item-info h4 { font-size: 14px; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .cart-item-info p { font-size: 13px; color: var(--secondary); }
+        .cart-item-info p { font-size: 12px; color: #777; }
+
+        .cart-item-info .cart-item-subtotal { font-size: 13px; font-weight: 600; color: var(--secondary); margin-top: 2px; }
 
         .cart-item-actions { display: flex; align-items: center; gap: 6px; }
 
@@ -839,6 +924,42 @@
 
         .order-success p { font-size: 14px; color: #666; margin-bottom: 6px; }
 
+        .order-summary-box {
+            text-align: left;
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .order-summary-box ul { list-style: none; margin: 10px 0; }
+
+        .order-summary-box li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 0;
+            color: #444;
+        }
+
+        .order-summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: var(--secondary);
+            border-top: 1px dashed rgba(139, 90, 43, 0.35);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 11px;
+            color: #777;
+            margin-top: 5px;
+        }
+
         /* ACCOUNT & ORDERS */
         .account-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 
@@ -873,6 +994,13 @@
         .order-card .meta { font-size: 11px; color: #777; margin-bottom: 8px; }
 
         .order-card ul { list-style: none; font-size: 13px; color: #555; margin-bottom: 8px; }
+
+        .order-card ul li {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 0;
+        }
 
         .order-card .order-total {
             display: flex;
@@ -1409,17 +1537,18 @@
                     </div>
                     <div class="contact-form">
                         <h3>Envíanos un mensaje</h3>
-                        <form id="contact-form">
+                        <div class="contact-status" id="contact-status" role="status" aria-live="polite"></div>
+                        <form id="contact-form" novalidate>
                             <div class="form-group">
-                                <input type="text" id="contact-name" placeholder="Tu nombre" aria-label="Tu nombre" required>
+                                <input type="text" id="contact-name" placeholder="Tu nombre" aria-label="Tu nombre" maxlength="80" required>
                             </div>
                             <div class="form-group">
-                                <input type="email" id="contact-email" placeholder="Tu correo" aria-label="Tu correo" required>
+                                <input type="email" id="contact-email" placeholder="Tu correo" aria-label="Tu correo" maxlength="255" required>
                             </div>
                             <div class="form-group">
-                                <textarea id="contact-message" placeholder="Tu mensaje..." aria-label="Tu mensaje" required></textarea>
+                                <textarea id="contact-message" placeholder="Tu mensaje (mínimo 10 caracteres)..." aria-label="Tu mensaje" maxlength="1000" required></textarea>
                             </div>
-                            <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                            <button type="submit" class="btn" id="contact-submit-btn" style="width: 100%; justify-content: center;">
                                 <i class="fas fa-paper-plane"></i> Enviar Mensaje
                             </button>
                         </form>
@@ -1585,6 +1714,7 @@
                         <i class="fas fa-envelope"></i>
                         <input type="email" id="reg-email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
                     </div>
+                    <small class="field-hint">Usarás este correo electrónico para iniciar sesión en tu cuenta.</small>
                 </div>
                 <div class="form-group">
                     <label for="reg-phone">Teléfono (opcional)</label>
@@ -1764,8 +1894,68 @@
             }
         }
 
-        function saveCart() {
+        function hydrateCartItems(serverItems) {
+            if (!Array.isArray(serverItems)) return [];
+            return serverItems.map(si => {
+                const prod = menuItems.find(m => m.id === Number(si.product_id ?? si.id));
+                if (!prod) return null;
+                return { ...prod, quantity: Number(si.quantity) || 1 };
+            }).filter(Boolean);
+        }
+
+        function saveCart(syncRemote = true) {
             saveLocal('cafeCart', cart);
+            if (syncRemote && currentUser) {
+                apiJson('/api/auth/cart', {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        items: cart.map(i => ({ product_id: i.id, quantity: i.quantity }))
+                    })
+                }).catch(() => {});
+            }
+        }
+
+        async function syncCartWithServer({ merge = false } = {}) {
+            if (!currentUser) return;
+            try {
+                if (merge && cart.length > 0) {
+                    const { ok, data } = await apiJson('/api/auth/cart', {
+                        method: 'PUT',
+                        body: JSON.stringify({
+                            merge: true,
+                            items: cart.map(i => ({ product_id: i.id, quantity: i.quantity }))
+                        })
+                    });
+                    if (ok && Array.isArray(data.items)) {
+                        cart = hydrateCartItems(data.items);
+                        saveLocal('cafeCart', cart);
+                        updateCartCount();
+                    }
+                    return;
+                }
+                const { ok, data } = await apiJson('/api/auth/cart', { method: 'GET' });
+                if (ok && Array.isArray(data.items)) {
+                    if (data.items.length > 0 || !merge) {
+                        cart = hydrateCartItems(data.items);
+                        saveLocal('cafeCart', cart);
+                        updateCartCount();
+                    }
+                }
+            } catch {
+                // Mantener carrito local si no hay conexión
+            }
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            cart = [];
+            saveLocal('cafeCart', cart);
+            if (currentUser) {
+                apiJson('/api/auth/cart', { method: 'DELETE' }).catch(() => {});
+            }
+            updateCartCount();
+            renderCart();
+            showNotification('Carrito vaciado.');
         }
 
         function updateCartCount() {
@@ -1799,12 +1989,23 @@
                 return;
             }
 
-            cartItems.innerHTML = cart.map(item => `
+            const totalUnits = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartItems.innerHTML = `
+                <div class="cart-toolbar">
+                    <span>${totalUnits} ${totalUnits === 1 ? 'artículo' : 'artículos'}</span>
+                    <button type="button" class="clear-cart-btn" id="clear-cart-btn" onclick="clearCart()">
+                        <i class="fas fa-trash-can"></i> Vaciar carrito
+                    </button>
+                </div>
+            ` + cart.map(item => {
+                const lineSubtotal = item.price * item.quantity;
+                return `
                 <div class="cart-item">
                     <img src="${item.image}" alt="${item.name}">
                     <div class="cart-item-info">
                         <h4>${escapeHTML(item.name)}</h4>
-                        <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
+                        <div class="cart-item-subtotal">Subtotal: $${lineSubtotal.toFixed(2)}</div>
                     </div>
                     <div class="cart-item-actions">
                         <button type="button" onclick="updateQuantity(${item.id}, -1)" aria-label="Quitar uno">-</button>
@@ -1812,8 +2013,8 @@
                         <button type="button" onclick="updateQuantity(${item.id}, 1)" aria-label="Agregar uno">+</button>
                     </div>
                     <button type="button" class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Eliminar ${escapeHTML(item.name)}">×</button>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
 
             const t = cartTotals();
             const user = currentUser;
@@ -1902,17 +2103,35 @@
                 const order = data.order;
                 cart = [];
                 checkoutState.notes = '';
-                saveCart();
+                saveCart(false);
                 updateCartCount();
 
+                const deliveryFee = Number(order.delivery_fee ?? order.delivery ?? 0);
                 document.getElementById('cart-title').innerHTML = '<i class="fas fa-check-circle"></i> Pedido confirmado';
                 document.getElementById('cart-items').innerHTML = `
                     <div class="order-success">
                         <div class="check"><i class="fas fa-mug-hot"></i></div>
                         <h4>¡Gracias, ${escapeHTML(currentUser.name.split(' ')[0])}!</h4>
-                        <p>Tu pedido <strong>#${escapeHTML(order.id)}</strong> fue recibido.</p>
-                        <p>Total: <strong>$${Number(order.total).toFixed(2)}</strong></p>
+                        <p>Tu pedido <strong>#${escapeHTML(order.id)}</strong> fue registrado con éxito.</p>
                         <p>${order.mode === 'delivery' ? 'Lo llevaremos a tu dirección muy pronto.' : 'Pasa a recogerlo en unos 15 minutos.'}</p>
+                        <div class="order-summary-box">
+                            <div><strong>Estado:</strong> ${escapeHTML(order.status)}</div>
+                            <div><strong>Entrega:</strong> ${order.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}</div>
+                            ${order.address ? `<div><strong>Dirección:</strong> ${escapeHTML(order.address)}</div>` : ''}
+                            ${order.notes ? `<div><strong>Notas:</strong> ${escapeHTML(order.notes)}</div>` : ''}
+                            <ul>
+                                ${order.items.map(i => `
+                                    <li>
+                                        <span>${i.quantity} × ${escapeHTML(i.product_name || i.name)}</span>
+                                        <span>$${Number(i.line_subtotal ?? (i.price * i.quantity)).toFixed(2)}</span>
+                                    </li>`).join('')}
+                            </ul>
+                            ${deliveryFee > 0 ? `<div class="subtotal"><span>Envío</span><span>$${deliveryFee.toFixed(2)}</span></div>` : ''}
+                            <div class="order-summary-total">
+                                <span>Total pagado al recibir</span>
+                                <span>$${Number(order.total).toFixed(2)}</span>
+                            </div>
+                        </div>
                     </div>`;
                 document.getElementById('cart-footer').innerHTML = `
                     <button type="button" class="checkout-btn" onclick="closeCart(); openAccount();"><i class="fas fa-receipt"></i> Ver mis pedidos</button>`;
@@ -2180,7 +2399,7 @@
             }
         }
 
-        async function fetchAuthStatus(email = '') {
+        async function fetchAuthStatus(email = '', syncCart = false) {
             try {
                 const query = email ? `?email=${encodeURIComponent(email)}` : '';
                 const { ok, data } = await apiJson(`/api/auth/status${query}`, { method: 'GET' });
@@ -2190,6 +2409,9 @@
                 turnstileSiteKey = data.turnstileSiteKey || null;
                 applyServerSecurity(data.security);
                 updateUserButton();
+                if (syncCart && currentUser) {
+                    await syncCartWithServer({ merge: cart.length > 0 });
+                }
                 return true;
             } catch {
                 return false;
@@ -2244,8 +2466,9 @@
             }
         }
 
-        function finishLogin(message) {
+        async function finishLogin(message) {
             updateUserButton();
+            await syncCartWithServer({ merge: true });
             closeAuth();
             showNotification(message);
             if (afterLogin) {
@@ -2385,6 +2608,9 @@
                 // Continuar limpiando estado visual
             }
             currentUser = null;
+            cart = [];
+            saveLocal('cafeCart', cart);
+            updateCartCount();
             updateUserButton();
             closeAccount();
             showNotification('Cerraste sesión correctamente.');
@@ -2407,7 +2633,10 @@
                     <div><h4>${escapeHTML(currentUser.name)}</h4><p>${escapeHTML(currentUser.email)}${currentUser.phone ? ' · ' + escapeHTML(currentUser.phone) : ''}</p></div>
                 </div>
                 <p class="orders-title">Mis pedidos</p>
-                <div id="account-orders-list" class="cart-empty"><i class="fas fa-spinner fa-spin"></i><p>Cargando tus pedidos...</p></div>
+                <div id="account-orders-list" aria-busy="true">
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                </div>
                 <button type="button" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
             `;
             document.getElementById('account-modal').classList.add('active');
@@ -2416,16 +2645,30 @@
                 const { ok, data } = await apiJson('/api/auth/orders', { method: 'GET' });
                 const list = document.getElementById('account-orders-list');
                 if (!list) return;
-                const orders = ok && Array.isArray(data.orders) ? data.orders.slice().reverse() : [];
+                list.setAttribute('aria-busy', 'false');
+                if (!ok) {
+                    list.className = 'cart-empty';
+                    list.innerHTML = `
+                        <i class="fas fa-circle-exclamation"></i>
+                        <p>${escapeHTML(data.error || 'No se pudieron cargar tus pedidos.')}</p>
+                        <button type="button" class="btn" style="margin-top: 12px;" onclick="openAccount()"><i class="fas fa-rotate-right"></i> Reintentar</button>`;
+                    return;
+                }
+                const orders = Array.isArray(data.orders) ? data.orders : [];
                 if (orders.length) {
                     list.className = '';
-                    list.innerHTML = orders.map(o => `
+                    list.innerHTML = orders.map(o => {
+                        const fee = Number(o.delivery_fee ?? o.delivery ?? 0);
+                        return `
                         <div class="order-card">
                             <div class="order-top"><h5>Pedido #${escapeHTML(o.id)}</h5><span class="status">${escapeHTML(o.status)}</span></div>
-                            <p class="meta">${escapeHTML(o.date)} · ${o.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}</p>
-                            <ul>${o.items.map(i => `<li>${i.quantity} × ${escapeHTML(i.name)}</li>`).join('')}</ul>
+                            <p class="meta">${escapeHTML(o.date)} · ${o.mode === 'delivery' ? 'A domicilio' : 'Recoger en tienda'}${o.address ? ' · ' + escapeHTML(o.address) : ''}</p>
+                            ${o.notes ? `<p class="meta">Nota: ${escapeHTML(o.notes)}</p>` : ''}
+                            <ul>${o.items.map(i => `<li><span>${i.quantity} × ${escapeHTML(i.product_name || i.name)}</span><span>$${Number(i.line_subtotal ?? (i.price * i.quantity)).toFixed(2)}</span></li>`).join('')}</ul>
+                            ${fee > 0 ? `<div class="subtotal" style="margin-bottom:4px;"><span>Envío</span><span>$${fee.toFixed(2)}</span></div>` : ''}
                             <div class="order-total"><span>Total</span><span>$${Number(o.total).toFixed(2)}</span></div>
-                        </div>`).join('');
+                        </div>`;
+                    }).join('');
                 } else {
                     list.className = 'cart-empty';
                     list.innerHTML = `
@@ -2436,8 +2679,12 @@
             } catch {
                 const list = document.getElementById('account-orders-list');
                 if (list) {
+                    list.setAttribute('aria-busy', 'false');
                     list.className = 'cart-empty';
-                    list.innerHTML = '<i class="fas fa-receipt"></i><p>No se pudieron cargar los pedidos.</p>';
+                    list.innerHTML = `
+                        <i class="fas fa-wifi"></i>
+                        <p>Error de conexión al cargar tus pedidos.</p>
+                        <button type="button" class="btn" style="margin-top: 12px;" onclick="openAccount()"><i class="fas fa-rotate-right"></i> Reintentar</button>`;
                 }
             }
         }
@@ -2452,6 +2699,8 @@
             if (existing) existing.remove();
             const notification = document.createElement('div');
             notification.className = 'notification';
+            notification.setAttribute('role', 'status');
+            notification.setAttribute('aria-live', 'polite');
             notification.textContent = message;
             document.body.appendChild(notification);
             setTimeout(() => notification.remove(), 3000);
@@ -2465,15 +2714,52 @@
             document.getElementById('mobile-menu').classList.remove('active');
         }
 
-        document.getElementById('contact-form').addEventListener('submit', (e) => {
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const statusBox = document.getElementById('contact-status');
+            const submitBtn = document.getElementById('contact-submit-btn');
+            const name = document.getElementById('contact-name').value.trim();
             const email = document.getElementById('contact-email').value.trim();
-            if (!isValidEmail(email)) {
-                showNotification('Escribe un correo electrónico válido.');
-                return;
+            const message = document.getElementById('contact-message').value.trim();
+
+            const setStatus = (type, text) => {
+                if (!text) {
+                    statusBox.className = 'contact-status';
+                    statusBox.textContent = '';
+                    return;
+                }
+                statusBox.className = `contact-status visible ${type}`;
+                statusBox.textContent = text;
+            };
+
+            if (name.length < 2) { setStatus('error', 'Escribe tu nombre (mínimo 2 caracteres).'); return; }
+            if (!isValidEmail(email)) { setStatus('error', 'Escribe un correo electrónico válido.'); return; }
+            if (message.length < 10) { setStatus('error', 'El mensaje debe tener al menos 10 caracteres.'); return; }
+
+            setStatus('', '');
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-busy', 'true');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+            try {
+                const { ok, data } = await apiJson('/api/contact', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, message })
+                });
+                if (!ok) {
+                    setStatus('error', data.error || 'No se pudo enviar tu mensaje.');
+                    return;
+                }
+                setStatus('success', data.message || '¡Mensaje enviado! Te responderemos pronto.');
+                showNotification('¡Mensaje enviado! Te responderemos pronto.');
+                e.target.reset();
+            } catch {
+                setStatus('error', 'No se pudo conectar con el servidor. Inténtalo nuevamente.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.setAttribute('aria-busy', 'false');
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Mensaje';
             }
-            showNotification('¡Mensaje enviado! Te responderemos pronto.');
-            e.target.reset();
         });
 
         document.getElementById('cart-modal').addEventListener('click', (e) => {
@@ -2499,7 +2785,7 @@
 
         renderMenu();
         updateCartCount();
-        fetchAuthStatus();
+        fetchAuthStatus('', true);
     </script>
 </body>
 </html>
